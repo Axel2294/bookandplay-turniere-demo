@@ -1,0 +1,103 @@
+{
+  "repository": "bookandplay-turniere-demo",
+  "branch": "codex/sicherung-aktuelle-staende-2026-12-04",
+  "variant": "turnier-online-test",
+  "label": "Private Online-Testfassung der Turnierverwaltung",
+  "source_branch": "main",
+  "source_head": "a2f5d8861b42f77226959e9fe0e251778afd4d82",
+  "file_count": 13,
+  "total_bytes": 19120101,
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 28,
+      "sha256": "ed71c4a2f3fbceefc632e37b8711c9a3a0d693fd6e8a0817bb84cae5c27402ec"
+    },
+    {
+      "path": "README.md",
+      "bytes": 540,
+      "sha256": "dc728d73d9f00c19a1c045ce658c29f1085092713aa808d07b3c57f030ad4225"
+    },
+    {
+      "path": "package.json",
+      "bytes": 119,
+      "sha256": "a74ac4c1268af0c8a786cab705314254682bda7ebb90085e6e28a866e230d2eb"
+    },
+    {
+      "path": "public/bookandplay-help.js",
+      "bytes": 8327,
+      "sha256": "a26d6119ebb64f2d9051794383064ee8187bcbcc42258581757c9e5fe7308ab6"
+    },
+    {
+      "path": "public/carla-intro.css",
+      "bytes": 1235,
+      "sha256": "c0539c03e2420c6e7e36aaeb7ae616dee995577bf7985387709b820e7c13a5a7"
+    },
+    {
+      "path": "public/carla-intro.js",
+      "bytes": 2688,
+      "sha256": "06cd8fb494a3ba9122f5e4693760faeaa5fbb272430cabaa5fa89135ec4b31b7"
+    },
+    {
+      "path": "public/help-config.js",
+      "bytes": 738,
+      "sha256": "c2fb0cac21b8258f044665d0de33a9d8988d0fdb81e176539c785b21211d89f0"
+    },
+    {
+      "path": "public/index.html",
+      "bytes": 350285,
+      "sha256": "0b20640f5e10fa509fcc7f6ebea747cb6196d8380287cf262106e4b5833cf0c7"
+    },
+    {
+      "path": "public/media/carla-einfuehrung.mp4",
+      "bytes": 18748415,
+      "sha256": "845b5f322421731681d6b04f04f0cdd6f761c47592a7259f0f0be40eae760da3"
+    },
+    {
+      "path": "public/module-connection.js",
+      "bytes": 692,
+      "sha256": "e2a5f1920453c1dc1b4b8b77242068e143513d5a9bfa467d4d7cfb34395cc8da"
+    },
+    {
+      "path": "public/module-groups.js",
+      "bytes": 3725,
+      "sha256": "930d0e7136d6096ca1cd3c181504d51d85d143e7f13d6f9a33cdac0052e2368c"
+    },
+    {
+      "path": "public/module-launch.js",
+      "bytes": 1954,
+      "sha256": "d919fd6b36b690529c71f3cd164553ed50acc0853cec2cc380116b1f55dc525d"
+    },
+    {
+      "path": "tests/module-connection.test.cjs",
+      "bytes": 1355,
+      "sha256": "f7c44897def9c824d5b242dd403df0f67ed35ccfd3db984a73e57de8e5528125"
+    }
+  ],
+  "excluded": [
+    {
+      "path": ".openai/hosting.json",
+      "reason": "Lokale Laufzeit-, Hosting-, Sitzungs- oder Abhängigkeitsdatei"
+    }
+  ],
+  "date": "2026-12-04",
+  "restore_directory": "turnierverwaltung-online-test",
+  "archive": "stand-2026-12-04-turnier-online-test.zip",
+  "archive_bytes": 18854025,
+  "archive_sha256": "20dad98b3c4d13526156109b06873a581da5bc4cd8de3fe9faf6ce4f46254780",
+  "source_files_unchanged": true,
+  "tests": {
+    "passed": true,
+    "runs": [
+      {
+        "command": [
+          "node",
+          "--test",
+          "tests/module-connection.test.cjs"
+        ],
+        "exit_code": 0
+      }
+    ]
+  },
+  "boundaries": "Quellsicherung ohne lokale Hosting-Sitzungsdateien, Zugangsdaten, Datenbanken, Caches oder installierte Laufzeitabhängigkeiten. Lokale Tests sind keine neue Online-Abnahme."
+}

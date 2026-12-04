@@ -1,0 +1,135 @@
+{
+  "repository": "bookandplay-turniere-demo",
+  "branch": "codex/sicherung-aktuelle-staende-2026-12-04",
+  "variant": "turnier-entwicklung",
+  "label": "Turnierverwaltung V3.8.0 mit Assistenz und Modulverbindungen",
+  "source_branch": "codex/finance-v3.7.0-test",
+  "source_head": "d2d37239a5f8ea678b8edc61165b9ee6af2fd8d3",
+  "file_count": 17,
+  "total_bytes": 415316,
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 3022,
+      "sha256": "10bbb587c469b0ae720129686f304dbd67d47aaed4737db4035adf0fd071d793"
+    },
+    {
+      "path": "Finanztest_V3.7.json",
+      "bytes": 828,
+      "sha256": "f7071f1381b09b4e07e20c84f7d8f8635fef2e1b02987ddcfd97a82720ccaf91"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5146,
+      "sha256": "b66cce32276d4b4c4dd40f7b200e788d1a031835b76d115fb7e88be2287c026e"
+    },
+    {
+      "path": "application.test.cjs",
+      "bytes": 17869,
+      "sha256": "ca6090e0af7329c822ba985e177bcdb0e0a15f4fd8c549fb57b2747849fff09a"
+    },
+    {
+      "path": "bookandplay-help.js",
+      "bytes": 8327,
+      "sha256": "a26d6119ebb64f2d9051794383064ee8187bcbcc42258581757c9e5fe7308ab6"
+    },
+    {
+      "path": "docs/ASSISTENZ-BEDIENSTANDARD-1.0.md",
+      "bytes": 3254,
+      "sha256": "c805a5febfe81ddff3725adfd517677b0826b5c726bebe769ed9303ac09b4869"
+    },
+    {
+      "path": "docs/AUTOMATISCHE-MODULGRUPPEN-V0.6.md",
+      "bytes": 4379,
+      "sha256": "727d30db1022b999a3951cbd140bffee89c70989961929491efe5e7b8e11e7c4"
+    },
+    {
+      "path": "docs/MODULAUFRUF-V0.5.md",
+      "bytes": 3596,
+      "sha256": "1d8415ce22604374e0ba346e5af1742b61e0c8b709a938e537dfaed1a13f5ac0"
+    },
+    {
+      "path": "finance.test.cjs",
+      "bytes": 6089,
+      "sha256": "e4595a39c9cade32ebb572130aa7e9e7b902454ab0cad416f9711c40479c9296"
+    },
+    {
+      "path": "help-config.js",
+      "bytes": 738,
+      "sha256": "c2fb0cac21b8258f044665d0de33a9d8988d0fdb81e176539c785b21211d89f0"
+    },
+    {
+      "path": "index.html",
+      "bytes": 348412,
+      "sha256": "aee711a0a2716cb8f0c1039809708d2dba23669fb6c9041166cb8cd9d6723a0e"
+    },
+    {
+      "path": "module-groups.js",
+      "bytes": 3553,
+      "sha256": "89fa5005f40bfe6003690d55d6c8f54d51803e87478a19d0bff4350e174b8e3b"
+    },
+    {
+      "path": "module-launch.js",
+      "bytes": 1405,
+      "sha256": "4425b0030663cde18141e2e01908dcda157bb4a85156e1394038ee3d9bcccc42"
+    },
+    {
+      "path": "tests/auto-group-metadata.test.cjs",
+      "bytes": 1488,
+      "sha256": "ae799f86144718f9e614e09cf739f3f61a3f850dfac14c1a1270ef3a46b391a3"
+    },
+    {
+      "path": "tests/auto-groups.test.cjs",
+      "bytes": 3490,
+      "sha256": "30b8867284fb4aef81e607c889a3852fe371892a2a85414d64854993ea119dd1"
+    },
+    {
+      "path": "tests/help-standard.test.cjs",
+      "bytes": 2139,
+      "sha256": "40a64f1b733ed6c0d0fd12b12877d269f27bc41d5c964e91458ab30d7b06045b"
+    },
+    {
+      "path": "tests/module-launch.test.cjs",
+      "bytes": 1581,
+      "sha256": "484d0c0f662547e554f011ee25187a02ebabd1377aff3537b4aac90b6f996913"
+    }
+  ],
+  "excluded": [],
+  "date": "2026-12-04",
+  "restore_directory": "BOOKANDPLAY Turnierverwaltung",
+  "archive": "stand-2026-12-04-turnier-entwicklung.zip",
+  "archive_bytes": 128551,
+  "archive_sha256": "c81149cdebee66074eac0d4c4d35b252ea8439a472f791eecd40727dcf7ed3a3",
+  "source_files_unchanged": true,
+  "tests": {
+    "passed": true,
+    "runs": [
+      {
+        "command": [
+          "node",
+          "application.test.cjs"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "node",
+          "finance.test.cjs"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "node",
+          "--test",
+          "tests/auto-group-metadata.test.cjs",
+          "tests/auto-groups.test.cjs",
+          "tests/help-standard.test.cjs",
+          "tests/module-launch.test.cjs"
+        ],
+        "exit_code": 0
+      }
+    ]
+  },
+  "boundaries": "Quellsicherung ohne lokale Hosting-Sitzungsdateien, Zugangsdaten, Datenbanken, Caches oder installierte Laufzeitabhängigkeiten. Lokale Tests sind keine neue Online-Abnahme."
+}

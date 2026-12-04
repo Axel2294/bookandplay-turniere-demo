@@ -1,0 +1,26 @@
+BOOKANDPLAY – aktueller Quellstand gesichert am 04.12.2026
+
+Repository: https://github.com/Axel2294/bookandplay-turniere-demo
+Sicherungszweig: codex/sicherung-aktuelle-staende-2026-12-04
+
+DIE AKTUELLEN FASSUNGEN LIEGEN IN DIESEN QUELLPAKETEN
+- stand-2026-12-04-turnier-entwicklung.zip: 17 Quelldateien; zugehörige .manifest.json enthält Dateiliste und SHA-256-Prüfsummen.
+- stand-2026-12-04-turnier-online-test.zip: 13 Quelldateien; zugehörige .manifest.json enthält Dateiliste und SHA-256-Prüfsummen.
+
+Dieser Zweig bewahrt die aktuellen Fassungen als getrennte, vollständige Quellpakete. Die bisherigen Anwendungsdateien an der Wurzel des Zweigs stammen weiterhin aus seiner main-Basis. Zum Wiederherstellen das passende Quellpaket verwenden. Es wurde kein Anwendungsstand in main zusammengeführt und keine produktive Veröffentlichung durchgeführt.
+
+WIEDERHERSTELLEN
+1. Das gewünschte ZIP und seine .manifest.json herunterladen.
+2. SHA-256 des ZIP mit archive_sha256 im Manifest vergleichen.
+3. Das ZIP in einen neuen, leeren Ordner entpacken. restore_directory im Manifest nennt den ursprünglichen Verzeichnisnamen. Bestehende Arbeitsdateien oder Datenbanken nicht ungeprüft überschreiben.
+4. Die Prüfsummen aller enthaltenen Dateien mit files im Manifest vergleichen. Der Code entspricht bytegenau der jeweiligen lokalen Arbeitsfassung vom Sicherungszeitpunkt, einschließlich damals noch nicht lokal committeter Quelldateien.
+5. Je nach Fassung gemäß ihrer README starten oder bauen. Python-Entwicklungsfassungen verwenden die vorhandenen unittest-Aufrufe; JavaScript-Tests laufen mit Node.js. Die Online-Testfassungen enthalten ihre Build-Skripte, Worker-Quellen, synthetischen Testmigrationen und Medien.
+
+LOKALE LAUFZEITKONFIGURATION
+Zugangsdaten, laufende Datenbanken und .openai/hosting.json sind ausdrücklich ausgeschlossen. Das Manifest nennt jede ausgeschlossene, zuvor ausgewählte Datei. Für einen neuen lokalen Build eine eigene .openai/hosting.json anlegen; für reine isolierte Tests wurde {"testOnly":true} verwendet. Eine tatsächliche Bereitstellung benötigt ihre separat autorisierte Umgebung. Bestehende Online-Zugriffsrechte werden durch die Pakete nicht erteilt oder geändert.
+
+Python im Browser verwendet Pyodide 0.29.3. Bereits installierte vendor-Abhängigkeiten werden nicht mitgesichert; die erforderliche Version ist separat aus ihrer offiziellen Distribution bereitzustellen. Bei den Online-Python-Tests wird sie unter vereinsverwaltung-online-test/vendor/pyodide erwartet; die Online-Kommunikation referenziert diesen benachbarten Laufzeitordner. Die eigenständige Python-Entwicklungsfassung der Kommunikation benötigt diesen Testordner nicht.
+
+PRÜFUNG
+Alle vorhandenen lokalen Testläufe der gesicherten Fassungen waren erfolgreich. Für die Online-Fassungen wurden zuvor lokale Build-Ausgaben, eine synthetische Hosting-Konfiguration und die bereits vorhandene Pyodide-Laufzeit in isolierten Testkopien bereitgestellt. Diese Hilfsdateien gehören nicht zum Quellarchiv. Keine neue Online-Funktionsabnahme und keine pauschale Aussage über Produktivreife.
+Nach dem Hochladen werden GitHub-Zweig und heruntergeladene Pakete erneut gegen die lokalen Prüfsummen und sämtliche enthaltenen Quelldateien verglichen. Das Abschlussprotokoll wird im bestehenden Modulvernetzungs-Projekt abgelegt.

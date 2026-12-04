@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-04",
+  "repository": "Axel2294/bookandplay-turniere-demo",
+  "branch": "codex/sicherung-aktuelle-staende-2026-12-04",
+  "variants": [
+    {
+      "variant": "turnier-entwicklung",
+      "archive": "stand-2026-12-04-turnier-entwicklung.zip",
+      "manifest": "stand-2026-12-04-turnier-entwicklung.manifest.json",
+      "files": 17,
+      "sha256": "c81149cdebee66074eac0d4c4d35b252ea8439a472f791eecd40727dcf7ed3a3"
+    },
+    {
+      "variant": "turnier-online-test",
+      "archive": "stand-2026-12-04-turnier-online-test.zip",
+      "manifest": "stand-2026-12-04-turnier-online-test.manifest.json",
+      "files": 13,
+      "sha256": "20dad98b3c4d13526156109b06873a581da5bc4cd8de3fe9faf6ce4f46254780"
+    }
+  ],
+  "all_local_tests_passed": true,
+  "application_sources_modified": false,
+  "automatic_deployment_performed": false
+}
