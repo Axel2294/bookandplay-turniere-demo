@@ -1,0 +1,24 @@
+{
+  "base_site_commit": "a8497943d52017c73604fb631d85eba476145ebf",
+  "source_site_commit": "c71ef477b5c59f07bb0e70652bb97a9f1980b20f",
+  "base_files": {
+    "public/bookandplay-ask.js": "560fab322edac488af7cdefcadc843512ff20cda9599267915e797a8846cb025",
+    "public/help-config.js": "d6bcb05c7d4ea1e03a3f81cb0fc77c91daf85c645cd5089933049664c6d0d10e",
+    "public/index.html": "0f8771b2e66a2e6c3b6116551d83f6cbd751d8c3bf341aabd32d9fa093e00b4d",
+    "public/testcenter-feedback.js": "c6f39a4952f9e294f82cb8c488e8dbe12e96a9a693a6039715de0640133c5212",
+    "server/assistant-knowledge.json": "e941163daf324a781d8e0ce9a0a34d3b5d7a5e0f9993fa1c654cb04c9ef72259",
+    "tests/module-connection.test.cjs": "f7c44897def9c824d5b242dd403df0f67ed35ccfd3db984a73e57de8e5528125"
+  },
+  "files": {
+    "ASSISTENTEN-SPORTARTEN-2026-12-06.md": "b2ea56fb225ea06ec6e76053d5ac812751ebada8c409a7052c0e4081ef3e60dc",
+    "public/bookandplay-ask.js": "009c6cad5d1b76b18494c056b209645050c37d115532b3a27bb67deb23f8861a",
+    "public/help-config.js": "fd3ca2f4a80bb5f4caadf39d1811c6eae4ebb1553c77eb0ae99338d3c270009d",
+    "public/index.html": "cca073865ff16fa8c1ba6a9b326f8d7692371c2d67cdb5f3f020e791d85ce7d8",
+    "public/testcenter-feedback.js": "3add43825e3465e6936f73e317f6323d28706025149b2544451c23fccdeaa7f6",
+    "server/assistant-knowledge.json": "936d5a383d746d9ddea81ed3422cfd7ef19caa3f386e475fac29f46db72f4dbc",
+    "tests/module-connection.test.cjs": "8f9c50e764c4c12cb951e67df99ff457199a7a6ad319f903bdf193234f899b59",
+    "tests/sports-assistant-current.test.mjs": "c768ca30253b1e0d313b496c06e4f59ae0c2b29d7e7818599a43c30cc7e16b26"
+  },
+  "film_changes": false,
+  "patch_sha256": "fe9727aabbcb5d09b1bc97dd697d6bdae6fafc0344842d6abbbf72ebfdf043d2"
+}
