@@ -1,0 +1,9 @@
+{
+  "module": "turnier",
+  "date": "2026-12-06",
+  "base_sites_commit": "2df36a73a7d6005d63bab749e49c1d0989b645a4",
+  "sites_commit": "ee39a916fbd48f36bbb755c9fc3fbb6ea926e31d",
+  "patch_sha256": "0867311dfd6f6ce0aab852cf919ad48ea2e8c63154cbf4a52b82af7d2b24b2bc",
+  "scope": "Geprüfte Quelländerungen zur privaten Online-Testanwendung. Keine Produktivveröffentlichung. Gegen den angegebenen Sites-Basiscommit anwendbar; nicht blind auf abweichende lokale Fachquellen anwenden. Ohne Filme, Testdaten, Datenbanken, Zugänge oder Sitzungen.",
+  "tests": "Neue Übergabeprüfung und bestehende Anwendungstests bestanden; Übergabe aus Assistent online in Chrome geprüft."
+}
