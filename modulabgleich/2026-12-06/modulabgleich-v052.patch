@@ -1,0 +1,282 @@
+diff --git a/MODULABGLEICH-V0.5.2.md b/MODULABGLEICH-V0.5.2.md
+new file mode 100644
+index 0000000..5888f86
+--- /dev/null
++++ b/MODULABGLEICH-V0.5.2.md
+@@ -0,0 +1,25 @@
++# Modulabgleich und gemeinsamer Vereinsstamm · V0.5.2
++
++## Verhalten
++
++Vereinsverwaltung ist die Quelle für Vereinskennung, Name und Ort. Neue synthetische Testvereine erhalten eine UUID und einen eigenen leeren Vereinsbestand. Keine Demo-Mitglieder werden kopiert. Modulfreigaben steuern die Anzeige im Sportarten-Modul, Kursmodul, Turniermodul und Kommunikationsmodul. Die dortige Anzeige erfolgt im Bereich „Sportarten-Daten“. Sie provisioniert keine produktiven Mandanten, Mitglieder, Kommunikationsgruppen oder Benutzerrechte.
++
++Die Sportarten-Erweiterung kann Anlage/Sportart ausdrücklich einem registrierten Verein zuordnen. Optionaler Abgleich überträgt Termine, Teilnehmerzuordnungen, Ligen, Events und Ergebnisse als lesbare Quellbestände an diese vier Testmodule. Bestehende native Kurs-/Turnier-/Kommunikationsbestände bleiben eigenständig. Änderungen an importierten Daten erfolgen im Ursprungsmodul, nicht in zwei konkurrierenden Kopien. Dies ist kein allgemeiner bidirektionaler Abgleich sämtlicher Fachdaten aller BOOKANDPLAY-Module.
++
++## Rechte und Fehlerverhalten
++
++Die Verbindung erfordert Testmodulfreigabe, aktive Sportverbindung und die vorhandenen zentralen Testrechte. Die Personenauswahl ist ausdrücklich eine Rollensimulation für die beiden zugelassenen privaten Tester. Keine Produktionsanmeldung oder produktive Lizenzprüfung. Aktuelle Rechte und Vereinsfreigaben werden bei jedem Importabruf erneut geprüft; fehlender Quelldienst sperrt die Datenanzeige. Ein Vereinslisteneintrag vergibt keine Fachrechte.
++
++Signierte Dienstanfragen mit begrenztem Zeitfenster und privatem Diensttransport. Schlüssel nur als geheime Laufzeitvariablen, nie im Paket. Revisionsprüfung verhindert widersprüchliche Wiederholungen und ältere Überschreibungen. Dauerhafte Ausgangswarteschlange mit erneutem Versand; kein Zurückrollen einer bestätigten Quelländerung bei Zielausfall. Übertragen werden ausschließlich minimal erforderliche synthetische Sportdaten, keine Kontaktdaten oder Zahlungsdaten.
++
++## Prüfung
++
++149 lokale automatisierte Tests: Sportarten 102, Vereinsverwaltung 19, Kurse 9, Turniere 9, Kommunikation 10. Darunter signierter Versand an alle vier Empfänger, Wiederholung, Reihenfolge, Entzug von Rechten, Vereinsausschaltung, neue Vereinskennung und Namensänderung, getrennte Vereinsbestände sowie unveränderte native Daten.
++
++Lokaler Browsernachweis: Neuer synthetischer Verein in Vereinsverwaltung angelegt und im Kursmodul mit identischer UUID angezeigt; neuer Vereinsbestand leer. Ein Bedienkonflikt zwischen zwei Schaltflächen wurde behoben.
++
++Private Online-Nachweise und GitHub-Speicherung werden gesondert ergänzt. Diese lokale Prüfung allein ist kein Online-Nachweis.
++
++## Film
++
++Bestehende Filme bleiben unverändert. Ein neuer Film wird erst nach Textfreigabe erstellt. Spielpartnersuche und Open Matches sind bereits vorhandene BOOKANDPLAY-Funktionen; diese Arbeit ergänzt ihre sportbezogene Freigabekonfiguration im Test. Die produktiven Dienste sind nicht mit diesen privaten Prototypen verbunden.
+diff --git a/public/bookandplay-ask.js b/public/bookandplay-ask.js
+index 963c425..8652076 100644
+--- a/public/bookandplay-ask.js
++++ b/public/bookandplay-ask.js
+@@ -21,0 +22 @@ function answer({module,topics,question,previous}){
++ if(/sportarten|sportdaten|spielpartnersuche|open.?match|modulabgleich|gemeinsame[rn]? verein|vereinsstamm|neue[rn]? verein/.test(q))return {kind:'sports',text:'Vereine werden einmal in der Vereinsverwaltung über Vereine verwalten angelegt und erhalten eine gemeinsame Kennung. Die dafür freigeschalteten Testmodule zeigen denselben Vereinsstamm; neue Rollen und Fachvorgänge entstehen dadurch nicht. Öffne den Knopf Sportarten-Daten und wähle eine vorhandene zentrale Sportarten-Testperson. Dort siehst du die für dich freigegebenen Termine, Ligen, Ergebnisse und Teilnehmerzuordnungen mit Quellstand und Rücklink. Änderungen erfolgen in der Sportarten-Erweiterung. Verbindung und aktuelle Rechte werden bei jedem Abruf geprüft. Spielpartnersuche und Open Matches sind vorhandene Funktionen; ihre eigentlichen Dienste sind hier noch nicht angebunden. Eine Frage ändert keine Daten.',topics:[],steps:['Sportarten-Daten öffnen und Testperson wählen.','Datenstand und freigegebene Quelleinträge prüfen.','Änderungen an der Quelle speichern und den Modulabgleich dort prüfen.']};
+diff --git a/public/index.html b/public/index.html
+index 1c8627d..5f00d54 100644
+--- a/public/index.html
++++ b/public/index.html
+@@ -149 +149 @@
+-<link rel="stylesheet" href="/testcenter-feedback.css"><script src="/testcenter-feedback.js" defer></script></head>
++<link rel="stylesheet" href="/testcenter-feedback.css"><script src="/testcenter-feedback.js" defer></script><link rel="stylesheet" href="sport-sync-ui.css"><script defer src="sport-sync-ui.js"></script></head>
+diff --git a/public/sport-sync-ui.css b/public/sport-sync-ui.css
+new file mode 100644
+index 0000000..04db4e6
+--- /dev/null
++++ b/public/sport-sync-ui.css
+@@ -0,0 +1,4 @@
++#bap-module-connections{display:flex;flex-wrap:wrap;gap:.6rem;padding:.65rem 1rem;background:#fff;border-bottom:1px solid #dce4e9}#bap-module-connections button{position:static;margin:0;padding:.6rem .9rem;border:1px solid #006998;border-radius:.5rem;background:white;color:#174157;font:600 1rem Arial,sans-serif;cursor:pointer;max-width:100%}.sports-import-open{position:static}
++.sports-import-dialog{width:min(1100px,94vw);max-width:94vw;max-height:88vh;overflow:auto;border:1px solid #9db8c8;border-radius:.75rem;padding:1.5rem;color:#142c3c;background:white;font:1rem/1.5 Arial,sans-serif;overflow-wrap:anywhere;box-sizing:border-box}
++.sports-import-dialog::backdrop{background:#102e405e}.sports-import-dialog>button:first-child{float:right}.sports-import-dialog button,.sports-import-dialog select{font:inherit;padding:.6rem;border:1px solid #b8cbd7;border-radius:.4rem;margin:.5rem 0}.sports-import-dialog label{display:block}.sports-import-dialog section{border-top:1px solid #c8d6df;padding:1rem 0}.sports-import-dialog h2{margin-top:0}.sports-import-dialog h3{color:#006998}.sports-import-table{max-width:100%;overflow-x:auto}.sports-import-dialog table{border-collapse:collapse;width:100%;font-size:.875rem}.sports-import-dialog th,.sports-import-dialog td{border-bottom:1px solid #dce4e9;padding:.6rem;text-align:left;white-space:normal;overflow-wrap:anywhere}.sports-import-dialog a{color:#006998}.sports-import-dialog :focus-visible{outline:3px solid #78ae25;outline-offset:3px}
++@media(max-width:600px){.sports-import-dialog{padding:1rem}.sports-import-dialog table{min-width:520px}#bap-module-connections button{font-size:.875rem}}
+diff --git a/public/sport-sync-ui.js b/public/sport-sync-ui.js
+new file mode 100644
+index 0000000..7ccd46e
+--- /dev/null
++++ b/public/sport-sync-ui.js
+@@ -0,0 +1,45 @@
++// Native module extension: source-owned imported records, no editing or identity transfer.
++(function(){
++ 'use strict';
++ const d=document,el=(tag,text,cls)=>{const n=d.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;};
++ const open=el('button','Sportarten-Daten','sports-import-open');open.type='button';
++ const dialog=el('dialog',null,'sports-import-dialog');dialog.setAttribute('aria-labelledby','sports-import-title');
++ const close=el('button','Schließen');close.type='button';close.onclick=()=>dialog.close();dialog.append(close);
++ const title=el('h2','Verbundene Sportarten');title.id='sports-import-title';dialog.append(title);
++ dialog.append(el('p','Hier findest du abgeglichene Spielbetriebsdaten aus der Sportarten-Erweiterung. Termine, Teilnehmerzuordnungen und Ergebnisse werden dort gepflegt. Deine aktuellen zentralen Sportfreigaben werden bei jedem Abruf geprüft.'));
++ const label=el('label','Sportarten-Testperson '),select=el('select');select.setAttribute('aria-label','Sportarten-Testperson');
++ for(const [id,name]of [['','Bitte auswählen'],['anna','Anna Berger · Vereinsmanagerin'],['ben','Ben Fischer · Spieler'],['nora','Nora Beck · Lesender Zugang'],['max','Max Winter · Trainer'],['paul','Paul Hansen · Mannschaftsführer'],['clara','Clara Neumann · ohne Sportfreigabe']]){const option=el('option',name);option.value=id;select.append(option);}label.append(select);dialog.append(label);
++ const refresh=el('button','Sportdaten aktualisieren');refresh.type='button';dialog.append(refresh);
++ const status=el('p');status.setAttribute('role','status');status.setAttribute('aria-live','polite');dialog.append(status);
++ const content=el('div');dialog.append(content);
++ const source=el('a','In der Sportarten-Erweiterung öffnen');source.href='https://bookandplay-testportal.bookandplay-6092.chatgpt.site/padel.html';source.target='_blank';source.rel='noopener noreferrer';dialog.append(source);
++ let generation=0;
++ const sportName=s=>s==='tennis'?'Tennis':'Padel',date=v=>new Date(v).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'});
++ function table(headers,rows){const wrap=el('div',null,'sports-import-table'),t=el('table'),h=el('tr');for(const text of headers)h.append(el('th',text));const head=el('thead');head.append(h);t.append(head);const body=el('tbody');for(const row of rows){const tr=el('tr');for(const text of row)tr.append(el('td',String(text??'')));body.append(tr);}t.append(body);wrap.append(t);return wrap;}
++ async function load(){
++  const current=++generation;content.replaceChildren();if(!select.value){status.textContent='Wähle eine vorhandene zentrale Testperson. Die Auswahl vergibt keine Rechte.';return;}
++  const subject=select.value;status.textContent='Aktuelle Freigaben und Sportdaten werden geprüft …';refresh.disabled=true;
++  try{
++   const response=await fetch('/api/sportarten/imports?'+new URLSearchParams({subject}),{credentials:'same-origin',cache:'no-store'}),data=await response.json();if(current!==generation)return;if(!response.ok)throw Error(data.error||'Sportdaten nicht erreichbar.');
++   status.textContent=data.unavailable?'Mindestens eine aktuelle Sportfreigabe ist nicht erreichbar. Betroffene Daten bleiben verborgen.':data.imports.length?'Abgeglichene Sportdaten mit aktuellen Freigaben.':'Keine aktiven und für diese Testperson freigegebenen Sportdaten vorhanden.';
++   const clubs=el('section');clubs.append(el('h3','Gemeinsame Vereine'));clubs.append(el('p','Diese Vereine werden in der Vereinsverwaltung geführt und sind für dieses Testmodul freigeschaltet. Eine Anzeige legt keine Benutzerrechte oder Fachvorgänge an.'));for(const club of data.clubs||[]){const row=el('p',club.name+' · '+(club.city||'')+' · Kennung '+club.id+' '),link=el('a','Verein in der Vereinsverwaltung öffnen');link.href='https://bookandplay-vereinsverwaltung-test.bookandplay-6092.chatgpt.site/?'+new URLSearchParams({connection:club.connection});link.target='_blank';link.rel='noopener noreferrer';row.append(link);clubs.append(row);}content.append(clubs);
++   for(const p of data.imports){
++    const section=el('section');section.append(el('h3',p.facility.name+' · '+sportName(p.sport)));section.append(el('p',p.club?'Gemeinsamer Verein: '+p.club.name+' · Kennung '+p.club.id:'Isolierte Musteranlage · noch keiner gemeinsamen Vereinskennung zugeordnet.'));
++    section.append(el('p','Übernommener Stand '+p.revision+' · '+(p.stale?'Neuerer Quellstand '+p.source_revision+' vorhanden; Abgleich noch offen.':'Datenstand bestätigt.')+' · Empfang '+date(p.received_at)));
++    section.append(el('p','Spielpartnersuche: '+(p.features.partnerSearch?'freigegeben':'deaktiviert')+' · Open Matches: '+(p.features.openMatches?'freigegeben':'deaktiviert')));
++    const names=ids=>ids.map(id=>p.players.find(x=>x.id===id)?.name||'Testspieler').join(' / ');
++    section.append(el('h4','Termine und Platzbelegung'));
++    section.append(table(['Vorgang','Beginn','Platz','Teilnehmer','Status'],p.bookings.map(b=>[b.title,date(b.start),(b.facilityId||p.facility.id)+' · '+b.court,names(b.playerIds),b.status==='cancelled'?'Storniert':'Bestätigt'])));
++    section.append(el('h4','Ligen und Ergebnisse'));
++    for(const l of p.leagues){section.append(el('h5',l.title));section.append(table(['Spiel','Begegnung','Ergebnis'],l.matches.map(m=>[m.id+1,names(l.teams[m.a])+' gegen '+names(l.teams[m.b]),m.sets?m.sets.map(s=>s.join(':')).join(' / '):m.score?m.score.join(':'):'Noch offen'])));}
++    section.append(el('h4','Spielformate'));
++    section.append(table(['Veranstaltung','Runde','Teilnehmer','Status'],p.events.map(e=>[e.title,e.rounds,names(e.playerIds),e.status==='finished'?'Abgeschlossen':e.status==='cancelled'?'Abgesagt':'Aktiv'])));
++    section.append(el('p','Diese Quelleinträge werden in diesem Modul angezeigt und erhalten keine zusätzlichen Benutzerrechte. Änderungen und erneuten Abgleich nimmst du in der Sportarten-Erweiterung vor.'));
++    content.append(section);
++   }
++  }catch(error){if(current===generation){content.replaceChildren();status.textContent=error.message||'Sportdaten nicht erreichbar.';}}
++  finally{if(current===generation)refresh.disabled=false;}
++ }
++ open.onclick=()=>{dialog.showModal();load();};refresh.onclick=load;select.onchange=load;dialog.addEventListener('close',()=>{generation++;refresh.disabled=false;content.replaceChildren();});
++ let toolbar=d.getElementById('bap-module-connections');if(!toolbar){toolbar=el('nav');toolbar.id='bap-module-connections';toolbar.setAttribute('aria-label','Modulvernetzung');d.body.prepend(toolbar);}toolbar.append(open);d.body.append(dialog);
++})();
+diff --git a/server/assistant-knowledge.json b/server/assistant-knowledge.json
+index ab1c871..04ab4f6 100644
+--- a/server/assistant-knowledge.json
++++ b/server/assistant-knowledge.json
+@@ -4 +4 @@
+-  "knowledge": "VERBINDLICHER PREISHINWEIS:\nTeilnahmegebühren werden am jeweiligen Turnier eingestellt. Eine automatische Umstellung zu einem zukünftigen Stichtag ist in dieser Testfassung nicht vorgesehen.\nDas richtige Turnier auswählen und unter Turnierkonfiguration die Teilnahmegebühren prüfen.\nVor dem Speichern die bestehenden Anmeldungen, Forderungen und Zahlungen unter Startgelder prüfen. Eine Änderung ist keine automatische neue Zahlungsvereinbarung.\nFür einen anderen Preis bei einem späteren Turnier dessen eigene Konfiguration verwenden. Einen zukünftigen Preis hier nicht vorzeitig als aktuellen Preis speichern.\n\nBESTEHENDER MODULSTAND:\n# BOOKANDPLAY Turnierverwaltung – private Online-Testversion\n\nUnveränderter funktionaler Prototyp V3.8.0 mit Assistent, Suche und Was ist neu. Ausschließlich Testdaten. Die Site-Freigabe schützt den Online-Aufruf. Turniere bleiben gemäß bisheriger Funktionsweise im jeweiligen Browser gespeichert; keine gemeinsame Datenbank, keine produktiven Benutzerrechte, keine echten Zahlungen und E-Mails. Beispieldaten lassen sich in der Oberfläche laden. Die produktive BAP-Anmeldung und die Online-Kommunikationsanbindung sind noch offen.\n\n# BOOKANDPLAY Turnierverwaltung · V3.8.0\n\nBrowserbasierter Demonstrationsprototyp. V3.7 ergänzt Finanzen, Turnierabsage, Stripe-Online-Anmeldung und den Spieler-Stornoprozess. V3.8.0 ergänzt – analog zur Kursverwaltung – die systemweite Betriebsart „Stand-alone“ oder „In BOOKANDPLAY integriert“. Nur Root darf sie ändern; sämtliche Turnierdaten bleiben beim Umschalten erhalten. Keine echte Zahlungsabwicklung, kein echter Nachrichtenversand und keine steuerliche Buchhaltung.\n\n## Start und Datenerhalt\n\n`index.html` auf der bisherigen Website aktualisieren. Vorhandene Turniere liegen ausschließlich im lokalen Speicher des jeweiligen Browsers, **nicht im GitHub-Repository**. Gleiche Adresse (einschließlich Port), Browser und Profil beibehalten. Ein Wechsel der Adresse zeigt einen anderen lokalen Datenbestand.\n\nVor Updates unter **Meine Turniere → Alle Turniere sichern** eine JSON-Sicherung herunterladen. V3.7 verwendet unverändert `bap-tournament-demo-v25-collection`; der ältere Schlüssel `bap-tournament-demo-v1` bleibt erhalten. Finanzdaten entstehen erst bei der ersten Finanzänderung als zusätzliches Feld `finance` im aktiven Turnier. Es gibt weder einen Reset noch eine automatische Änderung von Teilnehmern, Begegnungen, Ergebnissen, bisherigen Gebühren oder Zahlungsereignissen. Die vorhandene vollständige JSON-Sicherung umfasst auch das Finanzmodul. Import fügt Turniere hinzu, statt vorhandene zu ersetzen.\n\n## Finanzmodul\n\n1. Turnier auswählen, **Finanzen → Budget & Abrechnung** öffnen. Erforderlich ist das bestehende Recht `payments`, jetzt „Startgelder & Finanzen verwalten“. Vereinsmanager und entsprechend berechtigte Turnierleiter können es nutzen; vorhandene Einzelrechte bleiben bestehen.\n2. **Budgetplanung:** Zusätzliche geplante Einnahmen und Ausgaben erfassen. Das Startgeld-Soll wird aus bestätigten Anmeldungen und den vorhandenen Gebühren berechnet. Es ist kein Zahlungseingang. Beschaffungen bei Bedarf zusätzlich als Budgetposition aufnehmen.\n3. **Startgelder:** Vorhandene Gebühren, Teilzahlungen und Erstattungen unverändert weiterverwenden. Nettozahlungen aus sämtlichen Zahlungsereignissen werden automatisch in den tatsächlichen Saldo eingerechnet, auch für ehemalige Teilnehmer. Startgelder nicht zusätzlich als Einnahme buchen.\n4. **Einnahmen & Ausgaben:** Tatsächlich erfolgte zusätzliche Zahlung mit Datum, positivem Euro-Betrag und optionaler Belegnummer erfassen. Beträge werden in ganzen Cent gespeichert. Stornieren fügt eine Gegenbuchung hinzu; das Original bleibt erhalten. Keine Belegdateien oder sensiblen Zahlungsdaten hinterlegen.\n5. **Beschaffung:** Artikel, Lieferant, ganze Menge und Einzelpreis erfassen. Abfolge: Geplant → Bestellt → Erhalten → Bezahlt. Bis zur Bezahlung als offene Beschaffung ausgewiesen. „Bezahlt“ dokumentiert eine bereits erfolgte Zahlung und erzeugt genau einmal eine Ausgabe. Diese nicht noch einmal manuell buchen. Unbezahlte Beschaffungen können storniert werden; bezahlte über die zugehörige Ausgabe gegenbuchen.\n6. **Abrechnung:** Saldo = Startgelder netto + weitere Einnahmen − Ausgaben. Geplanter Saldo = Startgeld-Soll + geplante zusätzliche Einnahmen − geplante Ausgaben. Der Abschluss setzt voraus, dass keine Startgelder, Beschaffungen oder Guthaben ehemaliger Teilnehmer offen sind. Er speichert eine Momentaufnahme und sperrt Finanzänderungen und Startgeldbuchungen. Der Spielbetrieb bleibt unabhängig. Bei nachträglichen Teilnehmeränderungen wieder öffnen, prüfen und erneut abschließen. Frühere Abschlüsse bleiben erhalten.\n7. **CSV / Druck:** „Finanzen als CSV“ exportiert Budget, Startgeldereignisse, Buchungen, Beschaffungen, Abschlusshistorie und Summen, mit UTF-8-BOM, Semikolon und Dezimalkomma. Die Bereiche enthalten verschiedene Sichtweisen auf dieselben Vorgänge und dürfen nicht zusammen addiert werden. Texte werden gegen Tabellenformeln geschützt. „Abrechnung drucken / PDF“ verwendet den Browserdruck. CSV ersetzt keine vollständige JSON-Sicherung.\n\nDie integrierte Anleitung enthält dieselben Abläufe mit direkten Links. Änderungen werden im bestehenden lokalen Änderungsprotokoll erfasst. Das Modul prüft vor Finanzänderungen auf zwischenzeitliche Änderungen anderer Fenster und setzt bei fehlgeschlagener Speicherung die Änderung zurück. Browserlokale Rollen und Protokolle sind keine serverseitige Sicherheits- oder Revisionsgarantie.\n\n## Prüfung\n\nOhne zusätzliche Pakete mit Node.js:\n\n```sh\nnode application.test.cjs\nnode finance.test.cjs\n```\n\nDie Prüfungen verwenden separate Testdaten und testen die echte Anwendungslogik. Der Gesamttest deckt Sicherungsdaten, Anmeldung und Warteliste, Turnierformate, Sport-Zählweisen, Courts, Navigation, Störfälle, Ruhezeiten, Zeitplanung, Forderungspyramide, Rechte und alle Ansichten ab. Der Finanztest prüft zusätzlich, dass Bestandsdaten bis auf neue Finanzfelder identisch und andere Turniere unverändert bleiben, sowie Cent-Rechnung, Budget, Beschaffung, doppelte Zahlungssperre, Gegenbuchungen, Abschluss/Wiederöffnung, Speicherfehler, konkurrierende Fenster und CSV.\n"
++  "knowledge": "GEMEINSAMER VEREINSSTAMM:\nVereine werden in der Vereinsverwaltung einmal angelegt und erhalten eine gemeinsame Kennung. Der Knopf Vereine verwalten steht in der Vereinsverwaltung bereit; neue Vereine erhalten einen eigenen leeren Fachbestand. Name, Kurzname und Ort werden dort gepflegt. Unter Sportarten-Daten zeigen die verbundenen Testmodule dieselben freigeschalteten Vereinsstammdaten und Kennungen. Das ist keine automatische Mitgliederübernahme, keine Kontenanlegung und keine Vergabe von Rollen. Eine Sportanlage kann einer zentralen Vereinskennung zugeordnet werden. Die bisher getrennten Musteranlagen sind ohne ausdrückliche Zuordnung eigenständige Testkontexte. Für jedes neue Modul ist dessen fachliche Einrichtung weiterhin erforderlich.\n\nSPORTARTEN-VERNETZUNG V0.5.2:\nIm privaten Teststand kann das optionale Sportarten-Modul Spielbetriebsdaten an dieses Modul abgleichen. Öffne den festen Knopf Sportarten-Daten, wähle die vorhandene zentrale Sportarten-Testperson und klicke Sportdaten aktualisieren. Angezeigt werden nur aktuell an der Quelle freigegebene Datensätze. Datenstand, Quelle und Rücklink sind sichtbar. Ligen, Ergebnisse, Termine und Teilnehmerzuordnungen werden in der Sportarten-Erweiterung gepflegt und hier als Quelleinträge angezeigt. Die Kernbestände dieses Moduls werden nicht überschrieben. Das Einschalten einer Modulverbindung vergibt keine Rollen. Bei Deaktivierung und Rechteentzug wird der Abruf gesperrt; Daten bleiben erhalten. Fehlgeschlagene Übernahmen werden an der Quelle angezeigt und können dort erneut geprüft werden. Dies sind synthetische Testverbindungen mit Testlizenzen. Die ursprünglichen BOOKANDPLAY-Dienste für Spielpartnersuche und Open Matches sind weiterhin nicht angebunden. Ein eingeschalteter Schalter startet deshalb keine Suche und kein Match. Keine automatische Kontenzuordnung anhand von Namen, kein automatischer Mail- oder Einladungsversand. Die KI führt keine Fachänderungen aus.\n\nVERBINDLICHER PREISHINWEIS:\nTeilnahmegebühren werden am jeweiligen Turnier eingestellt. Eine automatische Umstellung zu einem zukünftigen Stichtag ist in dieser Testfassung nicht vorgesehen.\nDas richtige Turnier auswählen und unter Turnierkonfiguration die Teilnahmegebühren prüfen.\nVor dem Speichern die bestehenden Anmeldungen, Forderungen und Zahlungen unter Startgelder prüfen. Eine Änderung ist keine automatische neue Zahlungsvereinbarung.\nFür einen anderen Preis bei einem späteren Turnier dessen eigene Konfiguration verwenden. Einen zukünftigen Preis hier nicht vorzeitig als aktuellen Preis speichern.\n\nBESTEHENDER MODULSTAND:\n# BOOKANDPLAY Turnierverwaltung – private Online-Testversion\n\nUnveränderter funktionaler Prototyp V3.8.0 mit Assistent, Suche und Was ist neu. Ausschließlich Testdaten. Die Site-Freigabe schützt den Online-Aufruf. Turniere bleiben gemäß bisheriger Funktionsweise im jeweiligen Browser gespeichert; keine gemeinsame Datenbank, keine produktiven Benutzerrechte, keine echten Zahlungen und E-Mails. Beispieldaten lassen sich in der Oberfläche laden. Die produktive BAP-Anmeldung und die Online-Kommunikationsanbindung sind noch offen.\n\n# BOOKANDPLAY Turnierverwaltung · V3.8.0\n\nBrowserbasierter Demonstrationsprototyp. V3.7 ergänzt Finanzen, Turnierabsage, Stripe-Online-Anmeldung und den Spieler-Stornoprozess. V3.8.0 ergänzt – analog zur Kursverwaltung – die systemweite Betriebsart „Stand-alone“ oder „In BOOKANDPLAY integriert“. Nur Root darf sie ändern; sämtliche Turnierdaten bleiben beim Umschalten erhalten. Keine echte Zahlungsabwicklung, kein echter Nachrichtenversand und keine steuerliche Buchhaltung.\n\n## Start und Datenerhalt\n\n`index.html` auf der bisherigen Website aktualisieren. Vorhandene Turniere liegen ausschließlich im lokalen Speicher des jeweiligen Browsers, **nicht im GitHub-Repository**. Gleiche Adresse (einschließlich Port), Browser und Profil beibehalten. Ein Wechsel der Adresse zeigt einen anderen lokalen Datenbestand.\n\nVor Updates unter **Meine Turniere → Alle Turniere sichern** eine JSON-Sicherung herunterladen. V3.7 verwendet unverändert `bap-tournament-demo-v25-collection`; der ältere Schlüssel `bap-tournament-demo-v1` bleibt erhalten. Finanzdaten entstehen erst bei der ersten Finanzänderung als zusätzliches Feld `finance` im aktiven Turnier. Es gibt weder einen Reset noch eine automatische Änderung von Teilnehmern, Begegnungen, Ergebnissen, bisherigen Gebühren oder Zahlungsereignissen. Die vorhandene vollständige JSON-Sicherung umfasst auch das Finanzmodul. Import fügt Turniere hinzu, statt vorhandene zu ersetzen.\n\n## Finanzmodul\n\n1. Turnier auswählen, **Finanzen → Budget & Abrechnung** öffnen. Erforderlich ist das bestehende Recht `payments`, jetzt „Startgelder & Finanzen verwalten“. Vereinsmanager und entsprechend berechtigte Turnierleiter können es nutzen; vorhandene Einzelrechte bleiben bestehen.\n2. **Budgetplanung:** Zusätzliche geplante Einnahmen und Ausgaben erfassen. Das Startgeld-Soll wird aus bestätigten Anmeldungen und den vorhandenen Gebühren berechnet. Es ist kein Zahlungseingang. Beschaffungen bei Bedarf zusätzlich als Budgetposition aufnehmen.\n3. **Startgelder:** Vorhandene Gebühren, Teilzahlungen und Erstattungen unverändert weiterverwenden. Nettozahlungen aus sämtlichen Zahlungsereignissen werden automatisch in den tatsächlichen Saldo eingerechnet, auch für ehemalige Teilnehmer. Startgelder nicht zusätzlich als Einnahme buchen.\n4. **Einnahmen & Ausgaben:** Tatsächlich erfolgte zusätzliche Zahlung mit Datum, positivem Euro-Betrag und optionaler Belegnummer erfassen. Beträge werden in ganzen Cent gespeichert. Stornieren fügt eine Gegenbuchung hinzu; das Original bleibt erhalten. Keine Belegdateien oder sensiblen Zahlungsdaten hinterlegen.\n5. **Beschaffung:** Artikel, Lieferant, ganze Menge und Einzelpreis erfassen. Abfolge: Geplant → Bestellt → Erhalten → Bezahlt. Bis zur Bezahlung als offene Beschaffung ausgewiesen. „Bezahlt“ dokumentiert eine bereits erfolgte Zahlung und erzeugt genau einmal eine Ausgabe. Diese nicht noch einmal manuell buchen. Unbezahlte Beschaffungen können storniert werden; bezahlte über die zugehörige Ausgabe gegenbuchen.\n6. **Abrechnung:** Saldo = Startgelder netto + weitere Einnahmen − Ausgaben. Geplanter Saldo = Startgeld-Soll + geplante zusätzliche Einnahmen − geplante Ausgaben. Der Abschluss setzt voraus, dass keine Startgelder, Beschaffungen oder Guthaben ehemaliger Teilnehmer offen sind. Er speichert eine Momentaufnahme und sperrt Finanzänderungen und Startgeldbuchungen. Der Spielbetrieb bleibt unabhängig. Bei nachträglichen Teilnehmeränderungen wieder öffnen, prüfen und erneut abschließen. Frühere Abschlüsse bleiben erhalten.\n7. **CSV / Druck:** „Finanzen als CSV“ exportiert Budget, Startgeldereignisse, Buchungen, Beschaffungen, Abschlusshistorie und Summen, mit UTF-8-BOM, Semikolon und Dezimalkomma. Die Bereiche enthalten verschiedene Sichtweisen auf dieselben Vorgänge und dürfen nicht zusammen addiert werden. Texte werden gegen Tabellenformeln geschützt. „Abrechnung drucken / PDF“ verwendet den Browserdruck. CSV ersetzt keine vollständige JSON-Sicherung.\n\nDie integrierte Anleitung enthält dieselben Abläufe mit direkten Links. Änderungen werden im bestehenden lokalen Änderungsprotokoll erfasst. Das Modul prüft vor Finanzänderungen auf zwischenzeitliche Änderungen anderer Fenster und setzt bei fehlgeschlagener Speicherung die Änderung zurück. Browserlokale Rollen und Protokolle sind keine serverseitige Sicherheits- oder Revisionsgarantie.\n\n## Prüfung\n\nOhne zusätzliche Pakete mit Node.js:\n\n```sh\nnode application.test.cjs\nnode finance.test.cjs\n```\n\nDie Prüfungen verwenden separate Testdaten und testen die echte Anwendungslogik. Der Gesamttest deckt Sicherungsdaten, Anmeldung und Warteliste, Turnierformate, Sport-Zählweisen, Courts, Navigation, Störfälle, Ruhezeiten, Zeitplanung, Forderungspyramide, Rechte und alle Ansichten ab. Der Finanztest prüft zusätzlich, dass Bestandsdaten bis auf neue Finanzfelder identisch und andere Turniere unverändert bleiben, sowie Cent-Rechnung, Budget, Beschaffung, doppelte Zahlungssperre, Gegenbuchungen, Abschluss/Wiederöffnung, Speicherfehler, konkurrierende Fenster und CSV.\n"
+diff --git a/server/sport-sync-protocol.mjs b/server/sport-sync-protocol.mjs
+new file mode 100644
+index 0000000..f159046
+--- /dev/null
++++ b/server/sport-sync-protocol.mjs
+@@ -0,0 +1,47 @@
++// Private synthetic BOOKANDPLAY module synchronization. No roles or credentials in payloads.
++export const SPORTS_SOURCE_ORIGIN='https://bookandplay-testportal.bookandplay-6092.chatgpt.site';
++export const SPORTS_MODULES={
++ verein:{name:'Vereinsverwaltung',flag:'syncVerein',origin:'https://bookandplay-vereinsverwaltung-test.bookandplay-6092.chatgpt.site'},
++ kurs:{name:'Kursverwaltung',flag:'syncKurs',origin:'https://bookandplay-kurse.bookandplay-6092.chatgpt.site'},
++ turnier:{name:'Turnierverwaltung',flag:'syncTurnier',origin:'https://bookandplay-turnierverwaltung-test.bookandplay-6092.chatgpt.site'},
++ kommunikation:{name:'Kommunikation',flag:'syncKommunikation',origin:'https://bookandplay-kommunikation-test.bookandplay-6092.chatgpt.site'}
++};
++export const sportsReply=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json;charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
++export class SportsSyncProblem extends Error{constructor(message,status=400){super(message);this.status=status;}}
++export async function sportsDigest(raw){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw))),x=>x.toString(16).padStart(2,'0')).join('');}
++export async function sportsSignature(key,date,raw){
++ if(typeof key!=='string'||key.length<32)throw new SportsSyncProblem('Der geschützte Modulanschluss fehlt.',503);
++ const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(key),{name:'HMAC',hash:'SHA-256'},false,['sign']);
++ return Array.from(new Uint8Array(await crypto.subtle.sign('HMAC',k,new TextEncoder().encode(date+'\n'+raw))),x=>x.toString(16).padStart(2,'0')).join('');
++}
++export async function sportsVerify(request,key,raw){
++ const date=request.headers.get('X-BAP-Sports-Date'),signature=request.headers.get('X-BAP-Sports-Signature');
++ if(!date||!/^\d{13}$/.test(date)||Math.abs(Date.now()-Number(date))>300000||!signature||!/^[a-f0-9]{64}$/.test(signature))throw new SportsSyncProblem('Ungültiger oder abgelaufener Modulaufruf.',403);
++ const expected=await sportsSignature(key,date,raw);let different=0;for(let i=0;i<64;i++)different|=signature.charCodeAt(i)^expected.charCodeAt(i);
++ if(different)throw new SportsSyncProblem('Modulaufruf nicht bestätigt.',403);
++}
++export async function sportsServiceRequest(url,payload,key,token,transport=fetch){
++ if(typeof token!=='string'||!token)throw new SportsSyncProblem('Der geschützte Modulzugang fehlt.',503);
++ const raw=JSON.stringify(payload),date=String(Date.now()),signature=await sportsSignature(key,date,raw);
++ return transport(new Request(url,{method:'POST',headers:{'Content-Type':'application/json','OAI-Sites-Authorization':'Bearer '+token,'X-BAP-Sports-Date':date,'X-BAP-Sports-Signature':signature},body:raw,redirect:'manual',signal:AbortSignal.timeout(8000)}));
++}
++export function sportsExact(value,keys){if(!value||Array.isArray(value)||typeof value!=='object'||Object.keys(value).some(k=>!keys.includes(k)))throw new SportsSyncProblem('Unbekannte oder ungültige Modulfelder.');}
++export function sportsValidScope(scope){return ['tennis:tennis','mixed:tennis','mixed:padel','center:padel'].includes(scope);}
++export function sportsValidatePayload(p,target){
++ sportsExact(p,['schema','source','target','scope','club','revision','active','facility','sport','updated_at','features','players','bookings','leagues','events']);
++ if(p.schema!==1||p.source!=='sportarten'||p.target!==target||!sportsValidScope(p.scope)||!Number.isSafeInteger(p.revision)||p.revision<0||typeof p.active!=='boolean'||p.scope!==p.facility?.id+':'+p.sport)throw new SportsSyncProblem('Ungültiger Sportarten-Abgleich.');
++ if(p.club!==null){sportsExact(p.club,['id','name']);if(typeof p.club.id!=='string'||!/^[a-f0-9-]{36}$/.test(p.club.id)||typeof p.club.name!=='string'||p.club.name.length>120)throw new SportsSyncProblem('Ungültige gemeinsame Vereinskennung.');}
++ sportsExact(p.facility,['id','name']);if(typeof p.facility.name!=='string'||p.facility.name.length>100)throw new SportsSyncProblem('Ungültige Testanlage.');
++ sportsExact(p.features,['partnerSearch','openMatches']);if(Object.values(p.features).some(v=>typeof v!=='boolean'))throw new SportsSyncProblem('Ungültige Funktionsfreigaben.');
++ for(const [kind,limit,keys]of [['players',8,['id','name']],['bookings',600,['id','facilityId','title','start','duration','court','status','playerIds']],['leagues',80,['id','title','status','teams','matches']],['events',80,['id','title','status','playerIds','rounds','totals']]]){
++  if(!Array.isArray(p[kind])||p[kind].length>limit)throw new SportsSyncProblem('Der Sportbestand ist zu groß.');
++  const seen=new Set();for(const row of p[kind]){sportsExact(row,keys);if((kind==='players'?!Number.isSafeInteger(row.id):typeof row.id!=='string'||!/^[a-zA-Z0-9-]{1,80}$/.test(row.id))||seen.has(row.id))throw new SportsSyncProblem('Ungültige oder doppelte Objektkennung.');seen.add(row.id);if(typeof (row.name??row.title)!=='string'||(row.name??row.title).length>120)throw new SportsSyncProblem('Ungültige Objektbezeichnung.');}
++ }
++ const playerIds=new Set(p.players.map(p=>p.id)),bookingIds=new Set(p.bookings.map(b=>b.id));
++ const validPlayers=ids=>Array.isArray(ids)&&ids.length<=8&&ids.every(id=>playerIds.has(id));
++ for(const b of p.bookings)if(!['tennis','mixed','center'].includes(b.facilityId)||!validPlayers(b.playerIds)||!['confirmed','cancelled'].includes(b.status)||typeof b.start!=='string'||!Number.isFinite(Date.parse(b.start))||![60,90,120].includes(b.duration)||!Number.isSafeInteger(b.court)||b.court<1||b.court>16)throw new SportsSyncProblem('Ungültiger Sporttermin.');
++ for(const l of p.leagues){if(!['active','finished'].includes(l.status)||!Array.isArray(l.teams)||l.teams.length!==4||!l.teams.every(validPlayers)||!Array.isArray(l.matches)||l.matches.length!==6)throw new SportsSyncProblem('Ungültiger Ligabestand.');for(const m of l.matches){sportsExact(m,['id','bookingId','a','b','score','sets']);if(!Number.isSafeInteger(m.id)||!bookingIds.has(m.bookingId)||![m.a,m.b].every(n=>Number.isSafeInteger(n)&&n>=0&&n<4)||m.score!==null&&(!Array.isArray(m.score)||m.score.length!==2||m.score.some(n=>!Number.isSafeInteger(n)||n<0||n>7))||m.sets!==null&&(!Array.isArray(m.sets)||m.sets.length>3||m.sets.some(s=>!Array.isArray(s)||s.length!==2||s.some(n=>!Number.isSafeInteger(n)||n<0||n>7))))throw new SportsSyncProblem('Ungültiges Ligaergebnis.');}}
++ for(const e of p.events)if(!['active','finished','cancelled'].includes(e.status)||!validPlayers(e.playerIds)||!Number.isSafeInteger(e.rounds)||e.rounds<1||e.rounds>7||!Array.isArray(e.totals)||e.totals.length>8||e.totals.some(n=>!Number.isSafeInteger(n)||n<0||n>168))throw new SportsSyncProblem('Ungültiges Sportevent.');
++ if(typeof p.updated_at!=='string'||!Number.isFinite(Date.parse(p.updated_at)))throw new SportsSyncProblem('Ungültiger Datenstand.');
++ return p;
++}
+diff --git a/server/sport-sync-receiver.mjs b/server/sport-sync-receiver.mjs
+new file mode 100644
+index 0000000..8005049
+--- /dev/null
++++ b/server/sport-sync-receiver.mjs
+@@ -0,0 +1,44 @@
++// Source-owned sport records inside an existing private module; native module records are untouched.
++export const SPORTS_IMPORT_TABLE=`CREATE TABLE IF NOT EXISTS imported_sports(scope TEXT PRIMARY KEY,revision INTEGER NOT NULL,payload TEXT NOT NULL,hash TEXT NOT NULL,received_at TEXT NOT NULL)`;
++export function createSportsReceiver(module,protocol){
++ const {sportsReply,sportsVerify,sportsDigest,sportsValidatePayload,sportsServiceRequest,SPORTS_SOURCE_ORIGIN,SportsSyncProblem}=protocol;
++ async function receive(request,env){
++  try{
++   if(request.method!=='POST')return sportsReply({error:'Methode nicht erlaubt.'},405);
++   const raw=await request.text();if(raw.length>250000)throw new SportsSyncProblem('Der Sportbestand ist zu groß.',413);
++   await sportsVerify(request,env.BAP_SPORTS_SYNC_KEY,raw);
++   let payload;try{payload=JSON.parse(raw);}catch{throw new SportsSyncProblem('Ungültiger Sportbestand.');}sportsValidatePayload(payload,module);
++   if(!env.DB)throw new SportsSyncProblem('Der private Modulspeicher fehlt.',503);
++   const db=env.DB.withSession?.('first-primary')??env.DB;await db.prepare(SPORTS_IMPORT_TABLE).run();
++   const hash=await sportsDigest(raw),prior=await db.prepare('SELECT revision,hash FROM imported_sports WHERE scope=?').bind(payload.scope).first();
++   if(prior?.revision>payload.revision)throw new SportsSyncProblem('Ein neuerer Sportbestand ist bereits gespeichert.',409);
++   if(prior?.revision===payload.revision){if(prior.hash!==hash)throw new SportsSyncProblem('Derselbe Datenstand enthält andere Angaben.',409);return sportsReply({scope:payload.scope,revision:payload.revision,replayed:true});}
++   const stored=await db.prepare('INSERT INTO imported_sports(scope,revision,payload,hash,received_at) VALUES(?,?,?,?,?) ON CONFLICT(scope) DO UPDATE SET revision=excluded.revision,payload=excluded.payload,hash=excluded.hash,received_at=excluded.received_at WHERE imported_sports.revision<excluded.revision').bind(payload.scope,payload.revision,raw,hash,new Date().toISOString()).run();
++   if(!stored.meta?.changes)throw new SportsSyncProblem('Der Sportbestand wurde parallel aktualisiert.',409);
++   return sportsReply({scope:payload.scope,revision:payload.revision,replayed:false});
++  }catch(e){return sportsReply({error:e.message||'Sportabgleich fehlgeschlagen.'},e.status||503);}
++ }
++ async function read(request,env){
++  try{
++   if(request.method!=='GET')return sportsReply({error:'Methode nicht erlaubt.'},405);
++   const subject=new URL(request.url).searchParams.get('subject');if(!['anna','ben','nora','paul','max','clara'].includes(subject))throw new SportsSyncProblem('Bitte eine vorhandene Sportarten-Testperson auswählen.');
++   if(!env.DB)throw new SportsSyncProblem('Der private Modulspeicher fehlt.',503);
++   const db=env.DB.withSession?.('first-primary')??env.DB;await db.prepare(SPORTS_IMPORT_TABLE).run();
++   const directoryResponse=await sportsServiceRequest(SPORTS_SOURCE_ORIGIN+'/api/sports/module-clubs',{module},env.BAP_SPORTS_SYNC_KEY,env.BAP_SPORTS_SOURCE_TOKEN,env.BOOKANDPLAY_MODULE_FETCH||fetch);if(!directoryResponse.ok)throw new SportsSyncProblem('Der gemeinsame Vereinsstamm ist nicht erreichbar.',503);const directory=await directoryResponse.json();if(!Array.isArray(directory.clubs))throw new SportsSyncProblem('Ungültiger Vereinsstamm.',503);const rows=(await db.prepare('SELECT scope,revision,payload,received_at FROM imported_sports ORDER BY scope').all()).results,imports=[];let unavailable=false;
++   for(const row of rows){
++    const p=JSON.parse(row.payload);
++    // Always check the current source policy, including when a cached row says active=true.
++    const response=await sportsServiceRequest(SPORTS_SOURCE_ORIGIN+'/api/sports/module-access',{module,subject,scope:row.scope},env.BAP_SPORTS_SYNC_KEY,env.BAP_SPORTS_SOURCE_TOKEN,env.BOOKANDPLAY_MODULE_FETCH||fetch);
++    if(!response.ok){if(response.status>=500)unavailable=true;continue;}
++    const policy=await response.json();if(policy.subject!==subject||policy.scope!==row.scope||policy.revision<row.revision||!policy.allowed)throw new SportsSyncProblem('Die aktuelle Sportfreigabe konnte nicht bestätigt werden.',503);
++    if(!p.active||p.club&&!directory.clubs.some(c=>c.id===p.club.id))continue;
++    const included={...p,club:p.club?{id:p.club.id,name:directory.clubs.find(c=>c.id===p.club.id).name}:null,bookings:p.bookings.filter(b=>policy.allowed.bookings.includes(b.id)),leagues:p.leagues.filter(l=>policy.allowed.leagues.includes(l.id)),events:p.events.filter(e=>policy.allowed.events.includes(e.id))};
++    const used=new Set([...included.bookings.flatMap(b=>b.playerIds),...included.leagues.flatMap(l=>l.teams.flat()),...included.events.flatMap(e=>e.playerIds)]);
++    included.players=p.players.filter(p=>used.has(p.id));
++    imports.push({...included,received_at:row.received_at,source_revision:policy.revision,stale:policy.revision!==row.revision});
++   }
++   return sportsReply({module,subject,clubs:directory.clubs,imports,unavailable,test_mode:true,source_url:SPORTS_SOURCE_ORIGIN+'/padel.html'});
++  }catch(e){return sportsReply({error:e instanceof SportsSyncProblem?e.message:'Die aktuelle Sportfreigabe ist nicht erreichbar. Es werden keine gespeicherten Sportdaten angezeigt.'},e.status||503);}
++ }
++ return {receive,read};
++}
+diff --git a/tests/sports-receiver.test.mjs b/tests/sports-receiver.test.mjs
+new file mode 100644
+index 0000000..3a6d26a
+--- /dev/null
++++ b/tests/sports-receiver.test.mjs
+@@ -0,0 +1,40 @@
++import {test} from 'node:test';
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++import vm from 'node:vm';
++import {DatabaseSync} from 'node:sqlite';
++import app from '../dist/server/index.js';
++import * as protocol from '../server/sport-sync-protocol.mjs';
++const MODULE="turnier";
++const publicDir=MODULE==='kurs'?'.':'public';
++function setup(){
++ const db=new DatabaseSync(':memory:');db.exec('CREATE TABLE native_sentinel(id INTEGER PRIMARY KEY,name TEXT)');db.exec("INSERT INTO native_sentinel VALUES(1,'Unveränderter Modulbestand')");
++ const wrap=(sql,v=[])=>({bind(...x){return wrap(sql,x)},async first(){return db.prepare(sql).get(...v)||null},async all(){return {results:db.prepare(sql).all(...v)}},async run(){return {meta:db.prepare(sql).run(...v)}}});
++ const env={DB:{prepare:sql=>wrap(sql)},BAP_SPORTS_SYNC_KEY:'module-integration-test-key-'.repeat(3),BAP_SPORTS_SOURCE_TOKEN:'isolated-source-token'};
++ const source=fs.readFileSync('worker/index.js','utf8'),emails=new Function('return '+source.match(/const (?:ALLOWED|allowed)=new Set\(([^;]+)\);/)[1])();
++ let permitted=true;env.BOOKANDPLAY_MODULE_FETCH=async request=>{assert.equal(new URL(request.url).origin,protocol.SPORTS_SOURCE_ORIGIN);await protocol.sportsVerify(request,env.BAP_SPORTS_SYNC_KEY,await request.clone().text());const p=await request.json();assert.equal(p.module,MODULE);if(new URL(request.url).pathname.endsWith('/module-clubs'))return protocol.sportsReply({clubs:[]});return protocol.sportsReply(permitted?{subject:p.subject,scope:p.scope,revision:2,allowed:{bookings:['book1'],leagues:[],events:[]}}:{error:'Verbindung deaktiviert.'},permitted?200:403);};
++ const req=(path,who='allowed')=>app.fetch(new Request(protocol.SPORTS_MODULES[MODULE].origin+path,{headers:who==='none'?{}:{'oai-authenticated-user-id':'private-tester','oai-authenticated-user-email':who==='allowed'?emails[0]:'outsider@example.test'}}),env);
++ const payload={schema:1,source:'sportarten',target:MODULE,scope:'mixed:tennis',club:null,revision:1,active:true,facility:{id:'mixed',name:'SV Parkblick'},sport:'tennis',updated_at:new Date().toISOString(),features:{partnerSearch:true,openMatches:false},players:[{id:0,name:'Anna Berger'},{id:1,name:'Ben Fischer'}],bookings:[{id:'book1',facilityId:'mixed',title:'Quelltermin',start:new Date(Date.now()+86400000).toISOString(),duration:90,court:1,status:'confirmed',playerIds:[0,1]}],leagues:[],events:[]};
++ const send=p=>protocol.sportsServiceRequest(protocol.SPORTS_MODULES[MODULE].origin+'/api/sportarten/sync',p,env.BAP_SPORTS_SYNC_KEY,'isolated-target-token',r=>app.fetch(r,env));
++ return {db,env,req,payload,send,deny(){permitted=false;}};
++}
++test('Tatsächlicher privater Worker: signierter Empfang, aktuelle Quellfreigabe und unveränderter Kernbestand',async()=>{
++ const h=setup();try{
++  assert.equal((await h.req('/api/sportarten/imports?subject=ben','none')).status,401);
++  assert.equal((await h.req('/api/sportarten/imports?subject=ben','outsider')).status,403);
++  assert.equal((await h.send(h.payload)).status,200);
++  let r=await h.req('/api/sportarten/imports?subject=ben');assert.equal(r.status,200);let p=(await r.json()).imports[0];assert.equal(p.bookings[0].title,'Quelltermin');assert.equal(p.features.partnerSearch,true);
++  assert.equal((await(await h.send(h.payload)).json()).replayed,true);
++  const changed={...h.payload,revision:2,bookings:[{...h.payload.bookings[0],title:'Korrigierter Quelltermin'}]};assert.equal((await h.send(changed)).status,200);
++  p=(await(await h.req('/api/sportarten/imports?subject=ben')).json()).imports[0];assert.equal(p.bookings[0].title,'Korrigierter Quelltermin');assert.equal(p.stale,false);
++  assert.equal((await h.send(h.payload)).status,409);
++  assert.equal(h.db.prepare('SELECT name FROM native_sentinel').get().name,'Unveränderter Modulbestand');
++  h.deny();assert.equal((await(await h.req('/api/sportarten/imports?subject=ben')).json()).imports.length,0);
++ }finally{h.db.close();}
++});
++test('Modulassistent erklärt Sportdaten, aktuelle Freigaben und die führende Quelle',()=>{
++ const context={module:{exports:{}}};vm.runInNewContext(fs.readFileSync(publicDir+'/bookandplay-ask.js','utf8'),context);
++ const answer=context.module.exports.answer({module:MODULE,topics:[],question:'Wie werden Sportarten-Daten abgeglichen?'});
++ assert.equal(answer.kind,'sports');assert.match(answer.text,/Quelle|Quellstand/);assert.match(answer.text,/aktuelle Rechte/);
++ const facts=JSON.parse(fs.readFileSync('server/assistant-knowledge.json','utf8'));assert.match(facts.knowledge,/SPORTARTEN-VERNETZUNG V0.5.2/);
++});
+diff --git a/tools/build-ai.mjs b/tools/build-ai.mjs
+index f64f086..6735350 100644
+--- a/tools/build-ai.mjs
++++ b/tools/build-ai.mjs
+@@ -5,0 +6,7 @@ const out=path.join(root,'dist');fs.rmSync(out,{recursive:true,force:true});fs.m
++
++// Existing private module receives signed source-owned sport records.
++const sportsBuilt=path.join(root,'dist/server/index.js');
++const sportsProtocol=fs.readFileSync(path.join(root,'server/sport-sync-protocol.mjs'),'utf8').replace(/^export /gm,'');
++const sportsReceiverSource=fs.readFileSync(path.join(root,'server/sport-sync-receiver.mjs'),'utf8').replace(/^export /gm,'');
++const sportsReceiverBundle='const sportsReceiver=(()=>{\n'+sportsProtocol+'\n'+sportsReceiverSource+'\nreturn createSportsReceiver(MODULE,{sportsReply,sportsVerify,sportsDigest,sportsValidatePayload,sportsServiceRequest,SPORTS_SOURCE_ORIGIN,SportsSyncProblem});})();'.replace('MODULE',JSON.stringify("turnier"));
++fs.writeFileSync(sportsBuilt,fs.readFileSync(sportsBuilt,'utf8').replace('__SPORTS_RECEIVER__',sportsReceiverBundle));
+diff --git a/worker/index.js b/worker/index.js
+index 1f86082..fdd4dba 100644
+--- a/worker/index.js
++++ b/worker/index.js
+@@ -0,0 +1 @@
++__SPORTS_RECEIVER__
+@@ -16 +17 @@ export function serveMovie(req){
+-export default{async fetch(req,env){const url=new URL(req.url),id=req.headers.get('oai-authenticated-user-id'),email=(req.headers.get('oai-authenticated-user-email')||'').toLowerCase();if(!id)return new Response('<!doctype html><meta charset="utf-8"><h1>Private BOOKANDPLAY-Testanwendung</h1><a href="/signin-with-chatgpt?return_to=%2F" target="_top">Mit ChatGPT anmelden</a>',{status:401,headers:{...headers,'Content-Type':'text/html;charset=utf-8'}});if(!allowed.has(email))return json({error:'Kein Zugang zu dieser privaten Testanwendung.'},403);if(url.pathname.startsWith('/api/assistant/'))return aiAssistant.handle(req,env,id);if(url.pathname==='/media/carla-einfuehrung.mp4')return serveMovie(req);if(!['GET','HEAD'].includes(req.method))return json({error:'Methode nicht erlaubt.'},405);const asset=assets[url.pathname];if(!asset)return json({error:'Nicht gefunden.'},404);let body=asset.body;if(asset.base64){const b=atob(body);const out=new Uint8Array(b.length);for(let i=0;i<b.length;i++)out[i]=b.charCodeAt(i);body=out;}return new Response(req.method==='HEAD'?null:body,{headers:{...headers,'Content-Type':asset.type,'Content-Length':String(asset.bytes)}});}};
++export default{async fetch(req,env){const url=new URL(req.url),id=req.headers.get('oai-authenticated-user-id'),email=(req.headers.get('oai-authenticated-user-email')||'').toLowerCase();if(url.pathname==='/api/sportarten/sync')return sportsReceiver.receive(req,env);if(!id)return new Response('<!doctype html><meta charset="utf-8"><h1>Private BOOKANDPLAY-Testanwendung</h1><a href="/signin-with-chatgpt?return_to=%2F" target="_top">Mit ChatGPT anmelden</a>',{status:401,headers:{...headers,'Content-Type':'text/html;charset=utf-8'}});if(!allowed.has(email))return json({error:'Kein Zugang zu dieser privaten Testanwendung.'},403);if(url.pathname==='/api/sportarten/imports')return sportsReceiver.read(req,env);if(url.pathname.startsWith('/api/assistant/'))return aiAssistant.handle(req,env,id);if(url.pathname==='/media/carla-einfuehrung.mp4')return serveMovie(req);if(!['GET','HEAD'].includes(req.method))return json({error:'Methode nicht erlaubt.'},405);const asset=assets[url.pathname];if(!asset)return json({error:'Nicht gefunden.'},404);let body=asset.body;if(asset.base64){const b=atob(body);const out=new Uint8Array(b.length);for(let i=0;i<b.length;i++)out[i]=b.charCodeAt(i);body=out;}return new Response(req.method==='HEAD'?null:body,{headers:{...headers,'Content-Type':asset.type,'Content-Length':String(asset.bytes)}});}};

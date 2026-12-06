@@ -1,0 +1,29 @@
+{
+  "repository": "https://github.com/Axel2294/bookandplay-turniere-demo",
+  "format": "Checked incremental Site source patch; apply via accompanying script in exact matching Site base. Existing standalone exports remain separate.",
+  "base_site_commit": "ee39a916fbd48f36bbb755c9fc3fbb6ea926e31d",
+  "source_site_commit": "33a95f459d01d6bb22ba1bbe83a9c05bd72b5c27",
+  "base_files": {
+    "public/bookandplay-ask.js": "24d76983efad312e59344a171ccc5638b14e801445f4979b7b3fd0b9023bfdcd",
+    "public/index.html": "22eebadcc1cad021f61d0a7b387e41220ac1c1877b40258b2376bf4aca15e6a9",
+    "server/assistant-knowledge.json": "1151c75494fd9001f09db28bbaea996cb779b8223a6754e1fc3307fabfd55fe0",
+    "tools/build-ai.mjs": "1219cf08effb1182b60fabb8db66fdd5d82b5f75a75f4065afe2cb1ba70ccc58",
+    "worker/index.js": "bb78ab60210a2c55a462bf3dae3d9ec92bd10e4262bab188e4ccade9b8e1e44f"
+  },
+  "files": {
+    "MODULABGLEICH-V0.5.2.md": "c439e1ca45c76744ea65880fb88953aade4e6d02dfcb9f673272bcc133bd2f9f",
+    "public/bookandplay-ask.js": "8e1306b7b773d4e69e44a2f359a091bcb413ee46f1a4c5a4140e33783223664f",
+    "public/index.html": "130fa780654a312b2c6bd9d30c98f76b85014721b5e775145b2308255e58f3fe",
+    "public/sport-sync-ui.css": "eeaa63ede0a43f5a9024041719da633e1c7f1e122399a2514344053baa1060a3",
+    "public/sport-sync-ui.js": "2dd5ea621941509b2cdc0bb8b8f4932f97bbca01e83b389b9175e3cff2e6131f",
+    "server/assistant-knowledge.json": "cd07049cf0853815327d47de823ba99e2fe50a6f12ce8d7354c82bda699837d3",
+    "server/sport-sync-protocol.mjs": "4de4e4fa148c9e29a0cc1cb21ca75fe3056edb8c581ff4693a69e50f830fb356",
+    "server/sport-sync-receiver.mjs": "ca5389721a1174edfee724542e8a9b7d4da6477152852192c2e626efe6e88e95",
+    "tests/sports-receiver.test.mjs": "9eab26e035e8545c8b86d4f261d6d8434e0e87cd8574701dca26ee36855626e9",
+    "tools/build-ai.mjs": "67ea515cf7278feff8c2b6a88b6a963146d09ebaa542defc1bba6599bb577372",
+    "worker/index.js": "969849ffd79ecf912c86bc8b38d4b3c1a892f782e87a9d7cd000d11973e15806"
+  },
+  "local_contact_references": [],
+  "patch_sha256": "fea824210b88cbb96bcf943d14247e5350506764144da51522f7ad555b493210",
+  "film_changes": false
+}
