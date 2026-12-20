@@ -1,0 +1,42 @@
+#bap-help-toolbar [data-carla-open], .topbar-help [data-carla-open] {
+  background: #e8f4ec;
+  color: #164d2c;
+  border: 1px solid #287143;
+  border-radius: 8px;
+  min-height: 40px;
+  padding: .5rem .75rem;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.topbar-help { flex-wrap: wrap; }
+dialog.carla-dialog {
+  box-sizing: border-box;
+  width: min(1100px, 94vw);
+  max-width: 94vw;
+  max-height: 88vh;
+  overflow: auto;
+  border: 1px solid #287143;
+  border-radius: 16px;
+  padding: 0;
+  color: #173124;
+  background: white;
+  font: 16px/1.5 system-ui;
+}
+dialog.carla-dialog::backdrop { background: #10291e99; }
+.carla-dialog .bap-dialog-body { padding: clamp(1rem, 3vw, 1.5rem); }
+.carla-dialog h2 { margin-top: 0; }
+.carla-dialog video { display: block; width: 100%; max-height: 62vh; background: #10291e; border-radius: 10px; }
+.carla-dialog .bap-controls { display: flex; margin-top: 1rem; }
+.carla-dialog [data-carla-close] {
+  font: inherit;
+  min-height: 40px;
+  padding: .5rem .75rem;
+  border: 1px solid #287143;
+  border-radius: 8px;
+  background: white;
+  color: #164d2c;
+  cursor: pointer;
+}
+.carla-error { color: #9e2525; }
+@media print { [data-carla-open], dialog.carla-dialog { display: none !important; } }
