@@ -9,6 +9,7 @@ test('Turnierverwaltung bindet den Carla-Film unter ihrem Modulpfad ein', () => 
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const source = fs.readFileSync(path.join(root, 'carla-intro.js'), 'utf8');
   assert.match(html, /carla-intro[.]css/);
+  assert.match(html, /id="bap-help-toolbar"/);
   assert.match(html, /data-module-name="Turnierverwaltung"/);
   assert.match(source, /new URL\('media\/carla-einfuehrung[.]mp4', document[.]baseURI\)/);
   assert.ok(fs.statSync(path.join(root, 'media', 'carla-einfuehrung.mp4')).size > 1_000_000);
