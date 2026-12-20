@@ -1,4 +1,8 @@
 #bap-help-toolbar [data-carla-open], .topbar-help [data-carla-open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
   background: #e8f4ec;
   color: #164d2c;
   border: 1px solid #287143;
@@ -8,6 +12,15 @@
   font: inherit;
   font-weight: 650;
   cursor: pointer;
+}
+.carla-portrait {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #e8f4ec url('media/carla-portrait.png') right center / 205% auto no-repeat;
+  box-shadow: 0 0 0 1px #287143;
 }
 .topbar-help { flex-wrap: wrap; }
 dialog.carla-dialog {

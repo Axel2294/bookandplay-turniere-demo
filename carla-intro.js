@@ -36,9 +36,9 @@
       button = document.createElement('button');
       button.type = 'button';
       button.dataset.carlaOpen = '';
-      button.textContent = title;
+      button.innerHTML = `<span class="carla-portrait" aria-hidden="true"></span><span>${title}</span>`;
       button.addEventListener('click', () => show(button));
-      target.append(button);
+      target.prepend(button);
     }
     if (location.hash === '#carla') {
       history.replaceState(null, '', location.pathname + location.search);
