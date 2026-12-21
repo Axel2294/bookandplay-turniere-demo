@@ -134,6 +134,7 @@
 <div id="onboardingPrompt" class="onboarding-overlay" role="dialog" aria-modal="true" aria-labelledby="onboardingWelcomeTitle" hidden><div class="onboarding-welcome"><span class="pill playing">Kurzanleitung</span><h2 id="onboardingWelcomeTitle">Turnierverwaltung kennenlernen</h2><p>Der kurze Leitfaden führt dich Schritt für Schritt durch die wichtigsten Bereiche: vom Anlegen eines Turniers bis zum Abschluss. Dabei werden keine Turnierdaten verändert.</p><p class="hint">Du kannst die Einführung jederzeit unter „Abschluss & Hilfe → Anleitung & Hilfe“ bewusst öffnen.</p><div class="actions"><button class="btn alt" onclick="onboardingLater()">Später</button><button class="btn alt" onclick="onboardingDismiss()">Nicht mehr anzeigen</button><button class="btn" onclick="onboardingStart()">Einführung starten</button></div></div></div>
 <aside id="onboardingTour" class="onboarding-tour" aria-live="polite" hidden><div class="onboarding-progress"><span id="onboardingProgress"></span></div><div id="onboardingStepLabel" class="onboarding-step-label"></div><h2 id="onboardingStepTitle"></h2><p id="onboardingStepBody"></p><div class="actions"><button id="onboardingPrevious" class="btn alt small" onclick="onboardingPrevious()">← Zurück</button><button class="btn alt small" onclick="onboardingCloseTour(false)">Schließen</button><button id="onboardingNext" class="btn small" onclick="onboardingNext()">Weiter →</button></div></aside>
 <script src="carla-intro.js" data-module-name="Turnierverwaltung"></script>
+<script src="/_login-static/module-workspace.js?v=1"></script>
 <script>
 'use strict';
 const KEY='bap-tournament-demo-v1';
@@ -146,18 +147,33 @@ const empty=()=>({name:'Sommer-Doppelcup 2027',sport:'Tennis',format:'groups',co
 // V2.5: independent tournaments; import the previous single-tournament data once.
 const COLLECTION_KEY='bap-tournament-demo-v25-collection';
 const PERSONNEL_KEY='bap-tournament-demo-v30-personnel';
+const centralTournamentWorkspace = typeof location !== 'undefined' && location.hostname === 'module.bookandplay.de';
+function legacyTournamentWorkspace() {
+  const raw = localStorage.getItem(KEY);
+  if (!raw) return null;
+  const data = JSON.parse(raw);
+  if (!data || !Array.isArray(data.players) || !Array.isArray(data.matches)) return null;
+  const id = 't' + crypto.randomUUID();
+  return JSON.stringify({activeId:id, tournaments:[{id, data}]});
+}
+const tournamentStorage = centralTournamentWorkspace
+  ? window.openModuleWorkspace('turnierverwaltung', {[COLLECTION_KEY]: legacyTournamentWorkspace, [PERSONNEL_KEY]: []})
+  : localStorage;
+if (centralTournamentWorkspace) {
+  document.querySelector('.footer').textContent = 'Dieser private Test-Arbeitsstand wird im angemeldeten BOOKANDPLAY-Konto serverseitig gespeichert. Bitte ausschließlich synthetische Testdaten verwenden.';
+}
 const PERMS={create:'Turniere anlegen / kopieren / löschen',settings:'Turnier konfigurieren',payments:'Startgelder & Finanzen verwalten',participants:'Teilnehmer und Check-in',draw:'Auslosung und Finalrunden',courts:'Court-Zuteilung und Zeitplan',results:'Ergebnisse erfassen',audit:'Änderungsprotokoll lesen',manage:'Rechte vergeben'};
 const ROLE_DEFAULTS={manager:Object.keys(PERMS),director:['create','settings','payments','participants','draw','courts','results','audit'],trainer:['create','settings','participants','courts','results'],assistant:['participants','courts','results'],viewer:[]};
 const ROLE_NAMES={manager:'Vereinsmanager',director:'Turnierleiter',trainer:'Trainer',assistant:'Turnierhelfer',viewer:'Zuschauer'};
 const personnelDefault=()=>({active:'manager',users:[{id:'manager',name:'Vereinsmanager (Demo)',role:'manager',permissions:[...ROLE_DEFAULTS.manager]},{id:'trainer',name:'Trainer (Demo)',role:'trainer',permissions:[...ROLE_DEFAULTS.trainer]},{id:'director',name:'Turnierleiter (Demo)',role:'director',permissions:[...ROLE_DEFAULTS.director]},{id:'assistant',name:'Helfer (Demo)',role:'assistant',permissions:[...ROLE_DEFAULTS.assistant]},{id:'viewer',name:'Zuschauer (Demo)',role:'viewer',permissions:[]} ]});
 let personnel;
-try{personnel=JSON.parse(localStorage.getItem(PERSONNEL_KEY))}catch(_){personnel=null}
+try{personnel=JSON.parse(tournamentStorage.getItem(PERSONNEL_KEY))}catch(_){personnel=null}
 if(!personnel||!Array.isArray(personnel.users)||!personnel.users.some(u=>u.id==='manager'))personnel=personnelDefault();
 if(!personnel.users.some(u=>u.id===personnel.active))personnel.active='manager';
 function actor(){return personnel.users.find(u=>u.id===personnel.active)||personnel.users[0]}
 function allowed(perm){return actor().role==='manager'||(actor().permissions||[]).includes(perm)}
 function requirePerm(perm){assert(allowed(perm),'Keine Berechtigung: '+(PERMS[perm]||perm)+'. Bitte den Vereinsmanager kontaktieren.')}
-function persistPersonnel(){localStorage.setItem(PERSONNEL_KEY,JSON.stringify(personnel))}
+function persistPersonnel(){tournamentStorage.setItem(PERSONNEL_KEY,JSON.stringify(personnel))}
 function switchActor(id){assert(personnel.users.some(u=>u.id===id),'Unbekannter Benutzer');personnel.active=id;persistPersonnel();render()}
 
 function uid(){return 't'+Date.now().toString(36)+Math.random().toString(36).slice(2,9)}
@@ -206,7 +222,7 @@ function isLiveBoardRoute(hash=location.hash){
  return hash.startsWith('#live=');
 }
 function readCollectionVersion(){
- try{return localStorage.getItem(COLLECTION_KEY)}catch(_){return null}
+ try{return tournamentStorage.getItem(COLLECTION_KEY)}catch(_){return null}
 }
 function readTournamentCollection(raw=readCollectionVersion()){
  try{
@@ -219,16 +235,16 @@ function readTournamentCollection(raw=readCollectionVersion()){
 let collectionVersion=readCollectionVersion();
 function writeTournamentCollection(value){
  const raw=JSON.stringify(value);
- localStorage.setItem(COLLECTION_KEY,raw);
+ tournamentStorage.setItem(COLLECTION_KEY,raw);
  collectionVersion=raw;
 }
 let collection=readTournamentCollection(collectionVersion);
 if(!collection){
- let prior;try{prior=JSON.parse(localStorage.getItem(KEY))}catch(_){prior=null}
+ let prior;try{prior=JSON.parse(tournamentStorage.getItem(KEY))}catch(_){prior=null}
  const id=uid();
  collection={activeId:id,tournaments:[{id,data:normalizeTournament(validTournament(prior)?prior:empty())}]};
  // The original KEY remains untouched as a safe migration backup.
- if(!isLiveBoardRoute())try{writeTournamentCollection(collection)}catch(_){ /* visible on save */ }
+ if(!centralTournamentWorkspace&&!isLiveBoardRoute())try{writeTournamentCollection(collection)}catch(_){ /* visible on save */ }
 }
 if(!collection.tournaments.some(x=>x.id===collection.activeId))collection.activeId=collection.tournaments[0].id;
 collection.systemAudit??=[];collection.tournaments.forEach(x=>{normalizeTournament(x.data);x.audit??=[]});
@@ -355,7 +371,7 @@ function save(successFlash='',rollbackOnStorageError){
  try{writeTournamentCollection(collection);snapshots.set(record.id,JSON.stringify(state))}
  catch(e){
   rollbackOnStorageError?.();
-  notify('Speicherplatz im Browser ist voll oder blockiert. Bitte Daten exportieren.',true);
+  notify(centralTournamentWorkspace ? e.message : 'Speicherplatz im Browser ist voll oder blockiert. Bitte Daten exportieren.',true);
   return;
  }
  if(successFlash)flash=successFlash;
@@ -1193,7 +1209,7 @@ function tournamentsView(){
  ${active?`<section class="tournament-section"><div class="tournament-section-head"><h3>Aktives Turnier</h3><span class="pill">1</span></div><div class="tournament-featured"><div><span class="pill playing">${esc(stageText(active.data))}</span><h3>${esc(active.data.name||'Unbenanntes Turnier')}</h3><p>${esc(active.data.sport||'Tennis')} · ${esc(types[active.data.format]||'Turnier')} · ${active.data.players.length} Teams · ${esc(tournamentProgress(active.data))}</p></div><div class="actions"><button class="btn" onclick="guarded(()=>openTournament('${active.id}'))">Turnier öffnen</button><button class="btn alt small" onclick="guarded(()=>duplicateTournament('${active.id}'))">Duplizieren</button><button class="btn alt small danger" onclick="guarded(()=>deleteTournament('${active.id}'))">Löschen</button></div></div></section>`:''}
  ${tournamentSection('In Vorbereitung',preparation)}${tournamentSection('Laufende Turniere',running)}
  ${finished.length?`<button class="btn alt tournament-archive-toggle" onclick="toggleTournamentArchive()" aria-expanded="${archiveVisible}">${archiveVisible?'Abgeschlossene Turniere ausblenden':'Abgeschlossene Turniere anzeigen'} (${finished.length})</button>${archiveVisible?tournamentSection('Abgeschlossene Turniere',finished):''}`:''}
- ${!visible.length?'<div class="tournament-empty">Keine Turniere entsprechen der Suche.</div>':''}<p class="hint">Die Daten werden nur in diesem Browser gespeichert. Der Import fuegt Sicherungen als separate Turniere hinzu und ersetzt keine bestehenden Turniere. Vor dem Loeschen bitte einen Datenexport erstellen. Kein Abgleich zwischen Geraeten.</p></section>`;
+ ${!visible.length?'<div class="tournament-empty">Keine Turniere entsprechen der Suche.</div>':''}<p class="hint">${centralTournamentWorkspace?'Die Turniere gehören zum angemeldeten BOOKANDPLAY-Konto.':'Die Daten werden nur in diesem Browser gespeichert.'} Der Import fuegt Sicherungen als separate Turniere hinzu und ersetzt keine bestehenden Turniere. Vor dem Loeschen bitte einen Datenexport erstellen.${centralTournamentWorkspace?'':' Kein Abgleich zwischen Geräten.'}</p></section>`;
 }
 function downloadAllTournaments(){
  const tournaments=collection.tournaments.map(record=>({...record,data:tournamentWithReportCourts(record)}));
