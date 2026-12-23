@@ -239,6 +239,7 @@ function writeTournamentCollection(value){
  collectionVersion=raw;
 }
 let collection=readTournamentCollection(collectionVersion);
+const overviewDataLoadedAt = new Date();
 if(!collection){
  let prior;try{prior=JSON.parse(tournamentStorage.getItem(KEY))}catch(_){prior=null}
  const id=uid();
@@ -1195,7 +1196,12 @@ function tournamentCard(rec){
  return `<div class="court tournament-card" style="border-color:${active?'#08754e':'var(--border)'}"><div class="formInline" style="justify-content:space-between"><span class="pill ${tournamentStage(t)==='finished'?'finished':tournamentStage(t)==='running'?'playing':''}">${esc(stageText(t))}</span>${active?'<span class="pill playing">Aktives Turnier</span>':''}</div><h3>${esc(t.name||'Unbenanntes Turnier')}</h3><p>${esc(t.sport||'Tennis')} · ${esc(types[t.format]||'Turnier')}<br>${t.players.length} Teams · ${esc(tournamentProgress(t))}</p><div class="actions"><button class="btn small" onclick="guarded(()=>openTournament('${rec.id}'))">${active?'Turnier öffnen':'Zu diesem Turnier wechseln'}</button><button class="btn alt small" onclick="guarded(()=>duplicateTournament('${rec.id}'))">Duplizieren</button><button class="btn alt small danger" onclick="guarded(()=>deleteTournament('${rec.id}'))">Löschen</button></div></div>`;
 }
 function tournamentSection(title,records){return records.length?`<section class="tournament-section"><div class="tournament-section-head"><h3>${esc(title)}</h3><span class="pill">${records.length}</span></div><div class="grid">${records.map(tournamentCard).join('')}</div></section>`:''}
-function tournamentsView(){return `<section class="panel"><h2>Was macht die Turnierverwaltung?</h2><p>Lege ein Turnier an, erfasse Anmeldungen und Startgelder, erstelle die Auslosung und plane Spiele und Plätze. Während des Turniers trägst du Ergebnisse ein und kannst den Live-Spielplan anzeigen.</p><p><strong>Verknüpfungen:</strong> Online speichert die App Turniere im BOOKANDPLAY-Konto. Die verlinkte Live-Ansicht liest den veröffentlichten Spielplan. Die Platzplanung dient dem Turnierablauf.</p></section>`+renderTournamentList();}
+function overviewUpdateInfo(loadedAt) {
+  const format = new Intl.DateTimeFormat('de-DE', {dateStyle:'medium',timeStyle:'short',timeZone:'Europe/Berlin'});
+  const data = loadedAt ? '<time datetime="'+loadedAt.toISOString()+'">'+format.format(loadedAt)+' Uhr</time>' : 'Noch kein erfolgreicher Abruf';
+  return '<p><small><strong>App-Stand</strong> <time datetime="2026-12-23">23.12.2026</time> · <strong>Daten zuletzt geladen</strong> '+data+'</small></p>';
+}
+function tournamentsView(){return `<section class="panel"><h2>Was macht die Turnierverwaltung?</h2><p>Lege ein Turnier an, erfasse Anmeldungen und Startgelder, erstelle die Auslosung und plane Spiele und Plätze. Während des Turniers trägst du Ergebnisse ein und kannst den Live-Spielplan anzeigen.</p><p><strong>Verknüpfungen:</strong> Online speichert die App Turniere im BOOKANDPLAY-Konto. Die verlinkte Live-Ansicht liest den veröffentlichten Spielplan. Die Platzplanung dient dem Turnierablauf.</p><p><strong>Freigaben für den Datenabruf</strong><br>Melde dich online mit einem BOOKANDPLAY-Konto an, für das die Turnierverwaltung freigegeben ist. Sie lädt den Arbeitsstand aus diesem Konto. Die Live-Ansicht zeigt den Spielplan, den die Turnierleitung freigegeben hat.</p>${overviewUpdateInfo(overviewDataLoadedAt)}</section>`+renderTournamentList();}
 function renderTournamentList(){
  const query=tournamentSearch.trim().toLocaleLowerCase('de');
  const visible=collection.tournaments.filter(rec=>!query||[rec.data.name,rec.data.sport,types[rec.data.format],stageText(rec.data)].some(value=>String(value||'').toLocaleLowerCase('de').includes(query)));
