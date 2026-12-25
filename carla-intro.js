@@ -1,6 +1,11 @@
 (() => {
   const { moduleName, toolbar = '#bap-help-toolbar' } = document.currentScript.dataset;
   const title = 'Deine kurze Einführung mit Carla';
+  const openAssistant = {
+    Kursverwaltung: () => document.querySelector('#bap-help-toolbar [data-bap-mode="search"]')?.click(),
+    Turnierverwaltung: () => window.onboardingStart(),
+    Vereinsverwaltung: () => document.querySelector('.top-actions [data-action="assistant-open"]')?.click(),
+  }[moduleName];
   const player = document.createElement('dialog');
   player.className = 'bap-dialog carla-dialog';
   player.setAttribute('aria-labelledby', 'carla-title');
@@ -17,9 +22,36 @@
   const hint = player.querySelector('.carla-start-hint');
   const error = player.querySelector('.carla-error');
   let opener;
+  let openingAssistant = false;
+  const helpFilms = new WeakSet();
+
+  function assistantChoice(film, start) {
+    const choice = document.createElement('span');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'btn button primary';
+    button.textContent = 'Mit dem Assistenten starten';
+    choice.hidden = true;
+    film.addEventListener('ended', () => { choice.hidden = false; });
+    film.addEventListener('play', () => { choice.hidden = true; });
+    button.addEventListener('click', start);
+    choice.append(button);
+    return choice;
+  }
+
+  const next = assistantChoice(video, () => {
+    openingAssistant = true;
+    player.close();
+    opener?.focus();
+    openAssistant();
+  });
+  player.querySelector('.bap-controls').append(next);
+
   function show(trigger) {
     if (player.open) return;
     opener = trigger;
+    openingAssistant = false;
+    next.hidden = true;
     hint.hidden = error.hidden = true;
     if (!video.hasAttribute('src') || video.error) video.src = new URL('media/carla-einfuehrung.mp4', document.baseURI).href;
     if (video.readyState) video.currentTime = 0;
@@ -40,6 +72,13 @@
       button.addEventListener('click', () => show(button));
       target.prepend(button);
     }
+    if (moduleName === 'Vereinsverwaltung') {
+      document.querySelectorAll('#help-short-film, #help-full-film').forEach(film => {
+        if (helpFilms.has(film)) return;
+        helpFilms.add(film);
+        film.after(assistantChoice(film, openAssistant));
+      });
+    }
     if (location.hash === '#carla') {
       history.replaceState(null, '', location.pathname + location.search);
       show(button);
@@ -47,7 +86,7 @@
   }
   video.addEventListener('error', () => { error.hidden = false; hint.hidden = true; });
   player.querySelector('[data-carla-close]').addEventListener('click', () => player.close());
-  player.addEventListener('close', () => { video.pause(); if (opener?.isConnected) opener.focus(); });
+  player.addEventListener('close', () => { video.pause(); if (!openingAssistant && opener?.isConnected) opener.focus(); });
   window.addEventListener('hashchange', mount);
   new MutationObserver(mount).observe(document.body, { childList: true, subtree: true });
   mount();
