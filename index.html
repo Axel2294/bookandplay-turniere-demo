@@ -120,6 +120,54 @@
 .public-live-mode #actorPickerPanel,.public-live-mode .footer{display:none}.public-monitor-mode main{max-width:1700px}.public-monitor-mode .live-board-title h2{font-size:clamp(1.6rem,3vw,3rem)}.public-monitor-mode .live-board-match{font-size:1.3rem;padding:18px}
 @media(min-width:1050px){.public-monitor-mode .live-board-status{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}.public-monitor-mode .live-board-matches{grid-template-columns:1fr}}
 </style>
+<style id="bap-mobile-responsive">
+/* BOOKANDPLAY Smartphone-Layout, 2026-12-26. Desktop and print remain unchanged. */
+@media screen and (max-width: 760px) {
+  html, body { min-width: 0; max-width: 100%; }
+  main, .main, #content, .shell, .content, .panel, .card, .hero,
+  .grid, .grid3, .cards, .stats, .field, .form-grid,
+  .page-head, .page-heading, .header, .titlebar, .topbar { min-width: 0; }
+  .grid > *, .grid3 > *, .cards > *, .stats > *, .form-grid > *,
+  .page-head > *, .page-heading > *, .titlebar > *, .header > *, .topbar > * { min-width: 0; }
+  .header, .titlebar, .topbar, .page-heading, .page-head, .panel-head,
+  .actions, .heading-actions, .form-actions, .dialog-actions { flex-wrap: wrap; }
+  .button, .button.small, .btn, .btn.small, .tab, nav button, .topbar-help button,
+  .module-return-button { min-height: 44px; touch-action: manipulation; }
+  input:not([type=checkbox]):not([type=radio]):not([type=hidden]), select, textarea {
+    font-size: 16px; max-width: 100%; min-width: 0; min-height: 44px;
+  }
+  .field input:not([type=checkbox]):not([type=radio]):not([type=hidden]), .field select, .field textarea { width: 100%; }
+  img, video, iframe { max-width: 100%; }
+  dialog, .dialog-box, .onboarding-welcome { min-width: 0; max-width: calc(100vw - 24px); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; }
+  .panel, .card, .page-heading, .page-head, .titlebar { overflow-wrap: anywhere; }
+  .table-wrap, .table-scroll, .table-responsive, .tree-viewport, .timeline,
+  .planner-board-wrap, .set-scroll, .ladder-pyramid { max-width: 100%; overflow-x: auto; }
+  /* Do not hide overflowing content or prevent zoom; keep wide tables scrollable. */
+  .panel:has(> table), .card:has(> table) { overflow-x: auto; }
+  button:focus-visible, a:focus-visible { outline-offset: 3px; }
+}
+@media screen and (max-width: 540px) {
+  .grid, .grid3, .form-grid { grid-template-columns: minmax(0, 1fr); }
+  .heading-actions, .form-actions, .dialog-actions { gap: 8px; }
+  .heading-actions > *, .form-actions > *, .dialog-actions > * { max-width: 100%; }
+}
+@media screen and (max-width: 760px) {
+  header { position: static; }
+  .menu-main, .menu-sub { max-width: 100%; gap: 6px; flex-wrap: wrap; }
+  #tabs button { min-height: 44px; white-space: normal; }
+  .tournament-toolbar .field, .tournament-toolbar .field:last-child, .live-controls .field { min-width: 0; max-width: 100%; }
+  .onboarding-overlay { padding: 12px; }
+  .onboarding-welcome { padding: 18px; }
+  .onboarding-tour { max-width: calc(100vw - 24px); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow: auto; }
+}
+@media screen and (max-width: 540px) {
+  .club-cards, .tournament-cards, .live-board-status { grid-template-columns: minmax(0,1fr); }
+  .stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .titlebar h1 { font-size: clamp(24px, 7vw, 32px); }
+  #actorPicker, #actorPickerPanel .formInline { width: 100%; min-width: 0; }
+  .live-controls .field { width: 100%; }
+}
+</style>
 </head>
 <body>
 <header><div class="header"><div class="brand">BOOKANDPLAY<small>TURNIERVERWALTUNG</small></div><span class="demo">INTERAKTIVER PROTOTYP · V3.7.0 · TURNIERVERWALTUNG</span></div></header>
